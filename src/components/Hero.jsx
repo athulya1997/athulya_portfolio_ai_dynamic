@@ -5,19 +5,18 @@ import AnimatedCounter from './AnimatedCounter';
 import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
-
-const FLOATING_TECH = [
-  { icon: 'fa-brands fa-react', label: 'React', cls: 'ft-react' },
-  { icon: 'fa-brands fa-laravel', label: 'Laravel', cls: 'ft-laravel' },
-  { icon: 'fa-brands fa-wordpress', label: 'WordPress', cls: 'ft-wp' },
-  { icon: 'fa-brands fa-python', label: 'Django', cls: 'ft-python' },
-  { icon: 'fa-brands fa-js', label: 'JS', cls: 'ft-js' },
-];
+import { DEFAULT_HERO_TECH_CHIPS, getTechMeta, parseTechList } from '../data/techStackCatalog';
 
 export default function Hero({ profile, onOpenCv }) {
   const heroRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const framerReduced = useReducedMotion();
+  const floatingTech = parseTechList(profile.heroTechChips, DEFAULT_HERO_TECH_CHIPS).map(
+    (label, idx) => ({
+      ...getTechMeta(label),
+      slotClass: `ft-slot-${idx % 10}`,
+    })
+  );
 
   useEffect(() => {
     if (reducedMotion || !heroRef.current) return undefined;
@@ -210,9 +209,13 @@ export default function Hero({ profile, onOpenCv }) {
                 <img src={profile.heroAvatar} alt={profile.heroName} />
               </div>
 
-              {FLOATING_TECH.map((item) => (
-                <div key={item.label} className={`hero-float-chip ${item.cls}`} aria-hidden="true">
-                  <i className={item.icon} />
+              {floatingTech.map((item) => (
+                <div
+                  key={item.label}
+                  className={`hero-float-chip ${item.slotClass}`}
+                  aria-hidden="true"
+                >
+                  <i className={item.icon} style={{ color: item.color }} />
                   <span>{item.label}</span>
                 </div>
               ))}

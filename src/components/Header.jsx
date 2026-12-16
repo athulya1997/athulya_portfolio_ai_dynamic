@@ -8,7 +8,7 @@ export default function Header({
   drawerOpen,
   onOpenDrawer,
   onCloseDrawer,
-  theme,
+  theme = 'dark',
   onToggleTheme,
   scrollProgress = 0,
   activeNav = '#top',

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -22,13 +22,25 @@
     />
     <script>
       (function () {
+        var lightThemes = ['arctic-frost', 'solar-champagne', 'mint-botanical', 'rose-quartz'];
         try {
-          var saved = localStorage.getItem('athulya-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme;
+          var userSaved = localStorage.getItem('athulya-theme');
+          var raw = localStorage.getItem('athulya-theme-settings');
+          var parsed = raw ? JSON.parse(raw) : null;
+          if (parsed) {
+            if (parsed.themeId) document.documentElement.setAttribute('data-palette', parsed.themeId);
+            if (parsed.designId) document.documentElement.setAttribute('data-design', parsed.designId);
+            if (parsed.layoutId) document.documentElement.setAttribute('data-layout', parsed.layoutId);
+            document.documentElement.setAttribute('data-ambient', parsed.ambientEffects === false ? 'off' : 'on');
+          }
+          var defaultMode = parsed && lightThemes.indexOf(parsed.themeId) !== -1 ? 'light' : 'dark';
+          var mode = userSaved === 'light' || userSaved === 'dark' ? userSaved : defaultMode;
+          document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.setAttribute('data-mode', mode);
+          document.documentElement.style.colorScheme = mode;
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-mode', 'dark');
           document.documentElement.style.colorScheme = 'dark';
         }
       })();

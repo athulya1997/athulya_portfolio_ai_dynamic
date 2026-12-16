@@ -1,7 +1,7 @@
 import React from 'react';
 import MagneticButton from './MagneticButton';
 
-export default function Footer({ profile, footerLinks }) {
+export default function Footer({ profile, footerLinks, onOpenAdmin }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -45,7 +45,22 @@ export default function Footer({ profile, footerLinks }) {
         </div>
 
         <div className="footer-bottom-row">
-          <p className="footer-copy">{profile.footerCopyright}</p>
+          <div className="footer-copy-group">
+            <p className="footer-copy">{profile.footerCopyright}</p>
+            <a
+              href="#/admin"
+              onClick={(e) => {
+                if (onOpenAdmin) {
+                  e.preventDefault();
+                  onOpenAdmin();
+                }
+              }}
+              className="footer-admin-link"
+            >
+              <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+              <span>Admin</span>
+            </a>
+          </div>
 
           <div className="social-circles">
             {profile.linkedinUrl && (

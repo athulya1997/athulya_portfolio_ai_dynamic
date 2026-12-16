@@ -1,6 +1,17 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { portfolioData } from './data/portfolioData';
+import { portfolioData as fallbackPortfolioData } from './data/portfolioData';
+import {
+  DEFAULT_SETTINGS,
+  applyThemeSettingsToDom,
+  getThemeById,
+  loadThemeSettings,
+  loadUserMode,
+  mapDbAppearanceToSettings,
+  saveThemeSettings,
+  saveUserMode,
+} from './data/themesAndDesigns';
+import { mapDbPayloadToPortfolio } from './utils/mapPortfolioData';
 import { useScrollProgress } from './hooks/useScrollEffects';
 import AmbientBackground from './components/AmbientBackground';
 import CustomCursor from './components/CustomCursor';
@@ -15,24 +26,74 @@ import FreelanceWork from './components/FreelanceWork';
 import Clients from './components/Clients';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AdminPanel from './components/admin/AdminPanel';
+import ThemeCustomizer from './components/ThemeCustomizer';
 import { LightboxModal, CvModal } from './components/Modals';
 
-function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const saved = window.localStorage.getItem('athulya-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return 'dark';
+function checkIsAdminRoute() {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  return path === '/admin' || hash === '#admin' || hash === '#/admin';
 }
 
 export default function App() {
+  const [data, setData] = useState(fallbackPortfolioData);
+  const [isAdminRoute, setIsAdminRoute] = useState(checkIsAdminRoute);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(false);
   const [selectedWork, setSelectedWork] = useState(null);
   const [cvOpen, setCvOpen] = useState(false);
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [themeSettings, setThemeSettings] = useState(loadThemeSettings);
+  const [userMode, setUserMode] = useState(loadUserMode);
+
+  const loadPortfolioFromDb = useCallback(() => {
+    fetch('/api/portfolio.php')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!json || !json.ok) return;
+        setData(mapDbPayloadToPortfolio(json, fallbackPortfolioData));
+
+        const dbAppearance = mapDbAppearanceToSettings(json.appearance);
+        if (dbAppearance) {
+          setThemeSettings(dbAppearance);
+        }
+      })
+      .catch(() => {
+        // Fallback to embedded portfolioData when running without PHP/MySQL backend
+      });
+  }, []);
+
+  useEffect(() => {
+    loadPortfolioFromDb();
+  }, [loadPortfolioFromDb]);
+
+  useEffect(() => {
+    const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
+
+  const openAdmin = () => {
+    window.location.hash = '#/admin';
+    setIsAdminRoute(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const backToSite = () => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+      window.history.pushState({}, '', '/');
+    } else {
+      window.location.hash = '';
+    }
+    setIsAdminRoute(false);
+    loadPortfolioFromDb();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const {
     profile,
@@ -45,35 +106,73 @@ export default function App() {
     freelanceCarousel,
     freelanceShowcase,
     clients,
-  } = portfolioData;
+  } = data;
 
   const sectionIds = useMemo(() => navLinks.map((link) => link.href), [navLinks]);
   const { progress, activeId } = useScrollProgress(sectionIds);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.style.colorScheme = theme;
-    try {
-      window.localStorage.setItem('athulya-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  const activeTheme = useMemo(() => getThemeById(themeSettings.themeId), [themeSettings.themeId]);
+  const effectiveMode = useMemo(() => {
+    if (isAdminRoute) return activeTheme.mode;
+    return userMode || activeTheme.mode;
+  }, [isAdminRoute, activeTheme.mode, userMode]);
 
   useEffect(() => {
-    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    applyThemeSettingsToDom(themeSettings, effectiveMode);
+    saveThemeSettings(themeSettings);
+  }, [themeSettings, effectiveMode]);
+
+  const toggleUserMode = useCallback(() => {
+    setUserMode((prev) => {
+      const current = prev || activeTheme.mode;
+      const next = current === 'dark' ? 'light' : 'dark';
+      saveUserMode(next);
+      return next;
+    });
+  }, [activeTheme.mode]);
+
+  const handleResetThemeSettings = useCallback(() => {
+    setThemeSettings({ ...DEFAULT_SETTINGS });
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen || studioOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [drawerOpen]);
+  }, [drawerOpen, studioOpen]);
 
   useEffect(() => {
-    document.title = `${profile.siteTitle} | Web Developer`;
-  }, [profile.siteTitle]);
+    document.title = isAdminRoute
+      ? 'Admin Dashboard — Athulya T'
+      : `${profile.siteTitle} | Web Developer`;
+  }, [isAdminRoute, profile.siteTitle]);
+
+  if (isAdminRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="app-shell">
+          <AmbientBackground />
+          <AdminPanel
+            activeTheme={activeTheme}
+            themeSettings={themeSettings}
+            onUpdateThemeSettings={setThemeSettings}
+            onResetThemeSettings={handleResetThemeSettings}
+            onOpenStudio={() => setStudioOpen(true)}
+            onBackToSite={backToSite}
+            onDataChanged={loadPortfolioFromDb}
+          />
+          <ThemeCustomizer
+            open={studioOpen}
+            onClose={() => setStudioOpen(false)}
+            settings={themeSettings}
+            onUpdateSettings={setThemeSettings}
+            onResetSettings={handleResetThemeSettings}
+          />
+        </div>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -87,8 +186,8 @@ export default function App() {
           drawerOpen={drawerOpen}
           onOpenDrawer={() => setDrawerOpen(true)}
           onCloseDrawer={() => setDrawerOpen(false)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
+          theme={effectiveMode}
+          onToggleTheme={toggleUserMode}
           scrollProgress={progress}
           activeNav={activeId}
         />
@@ -109,7 +208,7 @@ export default function App() {
           <Contact profile={profile} />
         </main>
 
-        <Footer profile={profile} footerLinks={footerLinks} />
+        <Footer profile={profile} footerLinks={footerLinks} onOpenAdmin={openAdmin} />
 
         <LightboxModal work={selectedWork} onClose={() => setSelectedWork(null)} />
         <CvModal

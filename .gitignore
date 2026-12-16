@@ -13,5 +13,6 @@ npm-debug.log*
 # Environment & local files
 .env
 .env.*
+*.sql
 .DS_Store
 Thumbs.db

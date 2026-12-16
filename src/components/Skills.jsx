@@ -50,9 +50,9 @@ export default function Skills({ skills }) {
                     <svg className="skill-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
                       <defs>
                         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#4169FF" />
-                          <stop offset="50%" stopColor="#8B5CF6" />
-                          <stop offset="100%" stopColor="#00D4FF" />
+                          <stop offset="0%" stopColor="var(--accent-blue)" />
+                          <stop offset="50%" stopColor="var(--accent-purple)" />
+                          <stop offset="100%" stopColor="var(--accent-cyan)" />
                         </linearGradient>
                       </defs>
                       <circle

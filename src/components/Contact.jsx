@@ -7,7 +7,10 @@ import TiltCard from './TiltCard';
 export default function Contact({ profile }) {
   const prefersReducedMotion = useReducedMotion();
   const [senderName, setSenderName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
+  const [submitStatus, setSubmitStatus] = useState({ type: '', text: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleQuickWhatsApp = (e) => {
     e.preventDefault();
@@ -24,6 +27,43 @@ export default function Contact({ profile }) {
     );
     const body = encodeURIComponent(messageText.trim() || 'Hi Athulya,\n\n');
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSaveMessage = async () => {
+    if (!senderName.trim() || !messageText.trim()) {
+      setSubmitStatus({ type: 'error', text: 'Please enter your name and message first.' });
+      return;
+    }
+    setSubmitting(true);
+    setSubmitStatus({ type: '', text: '' });
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: senderName.trim(),
+          email: senderEmail.trim(),
+          subject: 'Portfolio Quick Inquiry',
+          message: messageText.trim(),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) {
+        setSubmitStatus({ type: 'error', text: json.message || 'Could not send message.' });
+      } else {
+        setSubmitStatus({ type: 'success', text: json.message || 'Message sent!' });
+        setSenderName('');
+        setSenderEmail('');
+        setMessageText('');
+      }
+    } catch {
+      setSubmitStatus({
+        type: 'error',
+        text: 'Database server offline. Please use WhatsApp or Email.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -127,14 +167,27 @@ export default function Contact({ profile }) {
                     className="quick-input"
                   />
                   <input
-                    type="text"
-                    value={messageText}
-                    onChange={(e) => setMessageText(e.target.value)}
-                    placeholder="Tell me about your project..."
-                    aria-label="Project message"
+                    type="email"
+                    value={senderEmail}
+                    onChange={(e) => setSenderEmail(e.target.value)}
+                    placeholder="Your Email (optional)"
+                    aria-label="Your Email"
                     className="quick-input"
                   />
                 </div>
+                <input
+                  type="text"
+                  value={messageText}
+                  onChange={(e) => setMessageText(e.target.value)}
+                  placeholder="Tell me about your project..."
+                  aria-label="Project message"
+                  className="quick-input"
+                />
+                {submitStatus.text && (
+                  <div className={`quick-form-status ${submitStatus.type}`}>
+                    {submitStatus.text}
+                  </div>
+                )}
                 <div className="quick-form-actions">
                   <button type="submit" className="btn-glass-ghost btn-sm">
                     <i className="fa-brands fa-whatsapp" aria-hidden="true" />
@@ -143,6 +196,15 @@ export default function Contact({ profile }) {
                   <button type="button" onClick={handleQuickEmail} className="btn-glass-ghost btn-sm">
                     <i className="fa-solid fa-envelope" aria-hidden="true" />
                     <span>Compose Email</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSaveMessage}
+                    disabled={submitting}
+                    className="btn-glass-ghost btn-sm"
+                  >
+                    <i className="fa-solid fa-paper-plane" aria-hidden="true" />
+                    <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                   </button>
                 </div>
               </form>

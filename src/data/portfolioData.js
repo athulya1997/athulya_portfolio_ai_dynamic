@@ -42,6 +42,9 @@ export const portfolioData = {
     footerCopyright: '© 2026 Athulya T. All rights reserved.',
     cvUrl: '/assets/cv/Athulya-T-CV.pdf',
     cvFileName: 'Athulya-T-CV.pdf',
+    aboutStackTags: ['Core PHP', 'WordPress', 'React', 'Laravel'],
+    heroTechChips: ['React', 'Laravel', 'WordPress', 'Django', 'JS'],
+    aboutFloatIcons: ['Code', 'PHP', 'Server'],
   },
 
   navLinks: [

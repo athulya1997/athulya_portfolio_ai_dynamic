@@ -1,0 +1,1852 @@
+/* ============================================================
+   10 Variety Design Systems + Dynamic Theme & Design Studio UI
+   ============================================================ */
+
+/* Ambient Toggle Support */
+:root[data-ambient="off"] .ambient-bg {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+/* ============================================================
+   1. Executive Glass (Default) — Floating Pill & Frosted Glass
+   ============================================================ */
+:root[data-design="executive-glass"] {
+  --glass-blur: 18px;
+}
+
+/* ============================================================
+   2. Corporate Slate — Full-Width Top Bar & Crisp Solid Cards
+   ============================================================ */
+:root[data-design="corporate-slate"] {
+  --radius-xl: 12px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --glass-blur: 0px;
+}
+
+:root[data-design="corporate-slate"] .ambient-orb,
+:root[data-design="corporate-slate"] .ambient-grid {
+  opacity: 0.14 !important;
+}
+
+:root[data-design="corporate-slate"] .site-header {
+  top: 0;
+  padding: 0;
+  margin-top: 0;
+}
+
+:root[data-design="corporate-slate"] .header-floating-bar {
+  max-width: 100%;
+  border-radius: 0 !important;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  padding: 12px 28px;
+  background: var(--bg-secondary) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+:root[data-design="corporate-slate"] .glass-panel,
+:root[data-design="corporate-slate"] .hero-stat-glass,
+:root[data-design="corporate-slate"] .intro-bento-card,
+:root[data-design="corporate-slate"] .about-stat-tile,
+:root[data-design="corporate-slate"] .contact-details-card {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-glass) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09) !important;
+}
+
+:root[data-design="corporate-slate"] .btn-primary-glow,
+:root[data-design="corporate-slate"] .btn-gradient-border,
+:root[data-design="corporate-slate"] .btn-glass-ghost {
+  border-radius: 8px !important;
+}
+
+/* ============================================================
+   3. Swiss Minimalist — 2px Precision & Section Hairline Dividers
+   ============================================================ */
+:root[data-design="swiss-minimal"] {
+  --radius-xl: 2px;
+  --radius-lg: 2px;
+  --radius-md: 2px;
+  --glass-blur: 0px;
+}
+
+:root[data-design="swiss-minimal"] .ambient-orb {
+  opacity: 0.06 !important;
+}
+
+:root[data-design="swiss-minimal"] .about-section,
+:root[data-design="swiss-minimal"] .skills-section,
+:root[data-design="swiss-minimal"] .experience-section,
+:root[data-design="swiss-minimal"] .works-section,
+:root[data-design="swiss-minimal"] .freelance-section,
+:root[data-design="swiss-minimal"] .clients-section,
+:root[data-design="swiss-minimal"] .contact-section {
+  border-top: 1px solid var(--border-glass);
+}
+
+:root[data-design="swiss-minimal"] .glass-panel,
+:root[data-design="swiss-minimal"] .hero-stat-glass,
+:root[data-design="swiss-minimal"] .intro-bento-card,
+:root[data-design="swiss-minimal"] .about-stat-tile,
+:root[data-design="swiss-minimal"] .header-floating-bar {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-glass) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+
+:root[data-design="swiss-minimal"] .btn-primary-glow,
+:root[data-design="swiss-minimal"] .btn-gradient-border,
+:root[data-design="swiss-minimal"] .btn-glass-ghost,
+:root[data-design="swiss-minimal"] .nav-link-item,
+:root[data-design="swiss-minimal"] .nav-active-pill {
+  border-radius: 4px !important;
+}
+
+:root[data-design="swiss-minimal"] .hero-gradient-ring {
+  animation: none !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+:root[data-design="swiss-minimal"] .hero-avatar-frame {
+  border-radius: 4px !important;
+}
+
+/* ============================================================
+   4. Editorial Magazine — Rounded-Rect Portrait & Refined Rules
+   ============================================================ */
+:root[data-design="editorial-magazine"] {
+  --radius-xl: 10px;
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --glass-blur: 8px;
+}
+
+:root[data-design="editorial-magazine"] .ambient-grid {
+  opacity: 0;
+}
+
+:root[data-design="editorial-magazine"] .ambient-orb {
+  opacity: 0.12 !important;
+}
+
+:root[data-design="editorial-magazine"] .hero-display-title,
+:root[data-design="editorial-magazine"] .section-display-heading {
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+:root[data-design="editorial-magazine"] .glass-panel,
+:root[data-design="editorial-magazine"] .hero-stat-glass,
+:root[data-design="editorial-magazine"] .intro-bento-card,
+:root[data-design="editorial-magazine"] .about-stat-tile {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-glass) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08) !important;
+}
+
+:root[data-design="editorial-magazine"] .hero-gradient-ring {
+  border-radius: 18px !important;
+  animation: none !important;
+  padding: 2px;
+  box-shadow: 0 18px 40px rgba(var(--accent-blue-rgb), 0.18) !important;
+}
+
+:root[data-design="editorial-magazine"] .hero-avatar-frame {
+  border-radius: 16px !important;
+}
+
+:root[data-design="editorial-magazine"] .about-bio-card {
+  border-left: 3px solid var(--accent-blue) !important;
+}
+
+/* ============================================================
+   5. Modern SaaS — Product Cards, Top Specular Accent & 10px CTAs
+   ============================================================ */
+:root[data-design="modern-saas"] {
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --glass-blur: 14px;
+}
+
+:root[data-design="modern-saas"] .glass-panel,
+:root[data-design="modern-saas"] .hero-stat-glass,
+:root[data-design="modern-saas"] .intro-bento-card,
+:root[data-design="modern-saas"] .about-stat-tile {
+  border: 1px solid rgba(var(--accent-blue-rgb), 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--surface-contrast-rgb), 0.14),
+    0 14px 34px rgba(var(--accent-blue-rgb), 0.1) !important;
+}
+
+:root[data-design="modern-saas"] .header-floating-bar {
+  border-radius: 14px !important;
+  border: 1px solid rgba(var(--accent-blue-rgb), 0.24) !important;
+}
+
+:root[data-design="modern-saas"] .btn-primary-glow,
+:root[data-design="modern-saas"] .btn-gradient-border,
+:root[data-design="modern-saas"] .btn-glass-ghost,
+:root[data-design="modern-saas"] .nav-link-item,
+:root[data-design="modern-saas"] .nav-active-pill {
+  border-radius: 10px !important;
+}
+
+/* ============================================================
+   6. Nordic Airy — Generous Whitespace & Soft Hairline Cards
+   ============================================================ */
+:root[data-design="nordic-clean"] {
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --glass-blur: 10px;
+}
+
+:root[data-design="nordic-clean"] .ambient-grid {
+  opacity: 0.2;
+}
+
+:root[data-design="nordic-clean"] .ambient-orb {
+  opacity: 0.1 !important;
+}
+
+:root[data-design="nordic-clean"] .about-section,
+:root[data-design="nordic-clean"] .skills-section,
+:root[data-design="nordic-clean"] .experience-section,
+:root[data-design="nordic-clean"] .works-section,
+:root[data-design="nordic-clean"] .freelance-section,
+:root[data-design="nordic-clean"] .clients-section,
+:root[data-design="nordic-clean"] .contact-section {
+  padding: 104px 0;
+}
+
+:root[data-design="nordic-clean"] .glass-panel,
+:root[data-design="nordic-clean"] .hero-stat-glass,
+:root[data-design="nordic-clean"] .intro-bento-card,
+:root[data-design="nordic-clean"] .about-stat-tile {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-glass) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05) !important;
+}
+
+:root[data-design="nordic-clean"] .hero-gradient-ring {
+  padding: 2px;
+  animation: none !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================
+   7. Atelier Prestige — Sleek 4px Gallery Frames & Metallic Rim
+   ============================================================ */
+:root[data-design="atelier-luxury"] {
+  --radius-xl: 4px;
+  --radius-lg: 4px;
+  --radius-md: 2px;
+  --glass-blur: 14px;
+}
+
+:root[data-design="atelier-luxury"] .ambient-grid {
+  opacity: 0.25;
+}
+
+:root[data-design="atelier-luxury"] .ambient-orb {
+  opacity: 0.14 !important;
+}
+
+:root[data-design="atelier-luxury"] .glass-panel,
+:root[data-design="atelier-luxury"] .hero-stat-glass,
+:root[data-design="atelier-luxury"] .intro-bento-card,
+:root[data-design="atelier-luxury"] .about-stat-tile,
+:root[data-design="atelier-luxury"] .header-floating-bar {
+  border: 1px solid rgba(var(--accent-cyan-rgb), 0.3) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(var(--surface-contrast-rgb), 0.04) !important;
+  border-radius: 4px !important;
+}
+
+:root[data-design="atelier-luxury"] .btn-primary-glow,
+:root[data-design="atelier-luxury"] .btn-gradient-border,
+:root[data-design="atelier-luxury"] .btn-glass-ghost,
+:root[data-design="atelier-luxury"] .nav-link-item,
+:root[data-design="atelier-luxury"] .nav-active-pill {
+  border-radius: 3px !important;
+}
+
+:root[data-design="atelier-luxury"] .about-frame-border,
+:root[data-design="atelier-luxury"] .about-frame-border img,
+:root[data-design="atelier-luxury"] .intro-visual-frame {
+  border-radius: 4px !important;
+}
+
+/* ============================================================
+   8. Bento Studio — Modular 28px Containers & Smooth Depth
+   ============================================================ */
+:root[data-design="bento-studio"] {
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --glass-blur: 22px;
+}
+
+:root[data-design="bento-studio"] .glass-panel,
+:root[data-design="bento-studio"] .intro-bento-card,
+:root[data-design="bento-studio"] .hero-stat-glass,
+:root[data-design="bento-studio"] .about-stat-tile {
+  border-radius: 28px !important;
+  box-shadow: 0 18px 44px rgba(var(--accent-blue-rgb), 0.12), var(--shadow-card) !important;
+}
+
+:root[data-design="bento-studio"] .about-frame-border,
+:root[data-design="bento-studio"] .intro-visual-frame {
+  border-radius: 34px !important;
+}
+
+:root[data-design="bento-studio"] .about-frame-border img {
+  border-radius: 31px !important;
+}
+
+:root[data-design="bento-studio"] .showcase-frame {
+  border-radius: 22px !important;
+}
+
+/* ============================================================
+   9. Architectural Grid — 0px Precision & Left Accent Bars
+   ============================================================ */
+:root[data-design="architectural-grid"] {
+  --radius-xl: 0px;
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --glass-blur: 0px;
+}
+
+:root[data-design="architectural-grid"] .ambient-orb {
+  opacity: 0.08 !important;
+}
+
+:root[data-design="architectural-grid"] .ambient-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(var(--surface-contrast-rgb), 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--surface-contrast-rgb), 0.06) 1px, transparent 1px) !important;
+  mask-image: none !important;
+}
+
+:root[data-design="architectural-grid"] .glass-panel,
+:root[data-design="architectural-grid"] .hero-stat-glass,
+:root[data-design="architectural-grid"] .intro-bento-card,
+:root[data-design="architectural-grid"] .about-stat-tile,
+:root[data-design="architectural-grid"] .header-floating-bar,
+:root[data-design="architectural-grid"] .contact-details-card {
+  background: var(--bg-secondary) !important;
+  border: 1px solid rgba(var(--surface-contrast-rgb), 0.2) !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+:root[data-design="architectural-grid"] .timeline-card,
+:root[data-design="architectural-grid"] .about-bio-card {
+  border-left: 3px solid var(--accent-blue) !important;
+}
+
+:root[data-design="architectural-grid"] .btn-primary-glow,
+:root[data-design="architectural-grid"] .btn-gradient-border,
+:root[data-design="architectural-grid"] .btn-glass-ghost,
+:root[data-design="architectural-grid"] .nav-link-item,
+:root[data-design="architectural-grid"] .nav-active-pill,
+:root[data-design="architectural-grid"] .bento-service-pill,
+:root[data-design="architectural-grid"] .availability-badge,
+:root[data-design="architectural-grid"] .hero-code-tag,
+:root[data-design="architectural-grid"] .hero-location-chip,
+:root[data-design="architectural-grid"] .hero-float-chip,
+:root[data-design="architectural-grid"] .about-frame-border,
+:root[data-design="architectural-grid"] .about-frame-border img,
+:root[data-design="architectural-grid"] .intro-visual-frame,
+:root[data-design="architectural-grid"] .showcase-frame,
+:root[data-design="architectural-grid"] .client-glass-card,
+:root[data-design="architectural-grid"] .client-logo-well,
+:root[data-design="architectural-grid"] .contact-glass-shell {
+  border-radius: 0px !important;
+}
+
+/* ============================================================
+   10. Elevated Card Pro — Specular Rim & Multi-Stop Agency Depth
+   ============================================================ */
+:root[data-design="elevated-card"] {
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --glass-blur: 14px;
+}
+
+:root[data-design="elevated-card"] .glass-panel,
+:root[data-design="elevated-card"] .hero-stat-glass,
+:root[data-design="elevated-card"] .intro-bento-card,
+:root[data-design="elevated-card"] .about-stat-tile,
+:root[data-design="elevated-card"] .header-floating-bar {
+  background: linear-gradient(
+    145deg,
+    rgba(var(--bg-secondary-rgb), 0.94),
+    rgba(var(--bg-primary-rgb), 0.9)
+  ) !important;
+  border: 1px solid rgba(var(--surface-contrast-rgb), 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(var(--surface-contrast-rgb), 0.2),
+    0 16px 36px rgba(0, 0, 0, 0.22) !important;
+}
+
+:root[data-design="elevated-card"] .hero-gradient-ring {
+  border-radius: 24px !important;
+  animation: none !important;
+}
+
+:root[data-design="elevated-card"] .hero-avatar-frame {
+  border-radius: 20px !important;
+}
+
+/* ============================================================
+   Header Trigger Button (Replaces simple Light/Dark Toggle)
+   ============================================================ */
+.theme-studio-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.theme-studio-trigger:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(var(--accent-blue-rgb), 0.22);
+}
+
+.theme-trigger-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  border: 1.5px solid rgba(var(--surface-contrast-rgb), 0.45);
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(var(--accent-cyan-rgb), 0.45);
+}
+
+.theme-trigger-text {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-trigger-mobile {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ============================================================
+   Theme & Design Studio Slide-Over Drawer
+   ============================================================ */
+.theme-studio-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 340;
+}
+
+.theme-studio-drawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(460px, calc(100vw - 24px));
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.studio-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-glass-strong);
+}
+
+.studio-title-wrap {
+  min-width: 0;
+}
+
+.studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 4px;
+}
+
+.studio-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.studio-active-pill {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-blue-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-blue-rgb), 0.28);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.studio-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.studio-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.studio-icon-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-glass);
+  background: rgba(var(--bg-primary-rgb), 0.4);
+}
+
+.studio-tabs.studio-tabs-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.studio-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.studio-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(var(--surface-contrast-rgb), 0.05);
+}
+
+.studio-tab-btn.active {
+  color: #ffffff;
+  background: var(--gradient-brand);
+  box-shadow: 0 6px 18px rgba(var(--accent-blue-rgb), 0.3);
+}
+
+.studio-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.studio-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.studio-filter-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.studio-filter-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studio-filter-pill.active {
+  border-color: var(--accent-cyan);
+  background: rgba(var(--accent-cyan-rgb), 0.14);
+  color: var(--accent-cyan);
+}
+
+.studio-section-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Theme Cards Grid (10 Themes) */
+.studio-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.studio-theme-card {
+  position: relative;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-glass);
+  background: rgba(var(--surface-contrast-rgb), 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.studio-theme-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-cyan-rgb), 0.5);
+}
+
+.studio-theme-card.active {
+  border-color: var(--accent-cyan);
+  background: rgba(var(--accent-blue-rgb), 0.1);
+  box-shadow: 0 0 0 1px var(--accent-cyan), 0 10px 24px rgba(var(--accent-blue-rgb), 0.2);
+}
+
+.theme-card-preview {
+  height: 36px;
+  border-radius: 9px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+.theme-swatch-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-swatch-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.theme-mode-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.theme-mode-tag.dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+.theme-mode-tag.light {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+.theme-card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.theme-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.studio-check-badge {
+  color: var(--accent-cyan);
+  font-size: 13px;
+}
+
+/* Design Variety Cards Grid (10 Designs) */
+.studio-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.studio-design-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-glass);
+  background: rgba(var(--surface-contrast-rgb), 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.studio-design-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-cyan-rgb), 0.5);
+}
+
+.studio-design-card.active {
+  border-color: var(--accent-cyan);
+  background: rgba(var(--accent-blue-rgb), 0.1);
+  box-shadow: 0 0 0 1px var(--accent-cyan), 0 10px 24px rgba(var(--accent-blue-rgb), 0.2);
+}
+
+.design-mini-wireframe {
+  height: 46px;
+  background: rgba(var(--bg-primary-rgb), 0.72);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wireframe-bar {
+  width: 58%;
+  height: 6px;
+  background: var(--gradient-brand);
+  border-radius: inherit;
+}
+
+.wireframe-lines {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wireframe-lines span {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(var(--surface-contrast-rgb), 0.24);
+}
+
+.wireframe-lines span:first-child {
+  width: 55%;
+}
+
+.wireframe-lines span:last-child {
+  width: 26%;
+  background: var(--accent-cyan);
+}
+
+.design-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.design-card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.design-card-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(var(--accent-purple-rgb), 0.16);
+  color: var(--accent-cyan);
+}
+
+.design-card-desc {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+/* Dynamic Fine-Tune Controls */
+.studio-control-group {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glass);
+  background: rgba(var(--surface-contrast-rgb), 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.studio-control-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.studio-control-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-cyan);
+}
+
+.studio-accent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.accent-dot-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #ffffff;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.accent-dot-btn:hover {
+  transform: scale(1.1);
+}
+
+.accent-dot-btn.active {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--bg-secondary);
+}
+
+.accent-dot-reset {
+  background: var(--bg-glass);
+  border: 1.5px dashed var(--border-glass);
+  color: var(--text-secondary);
+}
+
+.accent-color-picker {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.studio-segmented {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+}
+
+.studio-seg-btn {
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.18s ease;
+}
+
+.studio-seg-btn.active {
+  border-color: var(--accent-cyan);
+  background: rgba(var(--accent-cyan-rgb), 0.16);
+  color: var(--accent-cyan);
+}
+
+.studio-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.studio-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: rgba(var(--surface-contrast-rgb), 0.14);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.22s ease;
+}
+
+.studio-switch.on {
+  background: var(--gradient-brand);
+  border-color: transparent;
+}
+
+.studio-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.22s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.studio-switch.on .studio-switch-thumb {
+  transform: translateX(20px);
+}
+
+.studio-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-glass);
+  background: var(--bg-glass-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.studio-footer-btn {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.studio-footer-btn.ghost {
+  border: 1px solid var(--border-glass);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.studio-footer-btn.ghost:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+}
+
+.studio-footer-btn.primary {
+  border: 0;
+  background: var(--gradient-brand);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(var(--accent-blue-rgb), 0.28);
+}
+
+@media (max-width: 520px) {
+  .theme-studio-drawer {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    border-radius: 0;
+  }
+
+  .studio-theme-grid,
+  .studio-design-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   10 Structural Layout Options (:root[data-layout="..."])
+   ============================================================ */
+
+/* 2. Mirrored Split — Visuals Left, Copy Right */
+@media (min-width: 961px) {
+  :root[data-layout="reversed-mirror"] .hero-intro-col,
+  :root[data-layout="reversed-mirror"] .about-left-col,
+  :root[data-layout="reversed-mirror"] .contact-left-col {
+    order: 2;
+  }
+
+  :root[data-layout="reversed-mirror"] .hero-visual-col,
+  :root[data-layout="reversed-mirror"] .about-right-col,
+  :root[data-layout="reversed-mirror"] .contact-right-col {
+    order: 1;
+  }
+
+  :root[data-layout="reversed-mirror"] .hero-asymmetric-grid,
+  :root[data-layout="reversed-mirror"] .about-asymmetric-grid,
+  :root[data-layout="reversed-mirror"] .contact-grid-modern {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  :root[data-layout="reversed-mirror"] .intro-bento-grid {
+    grid-template-columns: 0.72fr 1fr 1.35fr;
+  }
+}
+
+/* 3. Centered Spotlight — Symmetrical Centered Flow */
+:root[data-layout="centered-spotlight"] .hero-headline-block,
+:root[data-layout="centered-spotlight"] .hero-intro-col {
+  align-items: center;
+  text-align: center;
+}
+
+:root[data-layout="centered-spotlight"] .hero-eyebrow-row,
+:root[data-layout="centered-spotlight"] .hero-identity-row,
+:root[data-layout="centered-spotlight"] .hero-actions-row,
+:root[data-layout="centered-spotlight"] .hero-social-strip {
+  justify-content: center;
+}
+
+:root[data-layout="centered-spotlight"] .hero-bio-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout="centered-spotlight"] .hero-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  :root[data-layout="centered-spotlight"] .hero-visual-col {
+    order: -1;
+  }
+
+  :root[data-layout="centered-spotlight"] .skills-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout="centered-spotlight"] .work-bento-slot:nth-child(n) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout="centered-spotlight"] .work-preview-viewport {
+    height: 270px;
+  }
+}
+
+/* 4. Compact Bento — Tighter Width & Dense Grids */
+:root[data-layout="compact-bento"] {
+  --container-max: 1100px;
+}
+
+:root[data-layout="compact-bento"] .about-section,
+:root[data-layout="compact-bento"] .skills-section,
+:root[data-layout="compact-bento"] .experience-section,
+:root[data-layout="compact-bento"] .works-section,
+:root[data-layout="compact-bento"] .freelance-section,
+:root[data-layout="compact-bento"] .clients-section,
+:root[data-layout="compact-bento"] .contact-section {
+  padding: 58px 0;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout="compact-bento"] .skills-bento-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  :root[data-layout="compact-bento"] .work-bento-slot:nth-child(n) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout="compact-bento"] .work-preview-viewport {
+    height: 240px;
+  }
+
+  :root[data-layout="compact-bento"] .freelance-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 5. Wide Editorial — 1380px Canvas & Left-Aligned Headers */
+:root[data-layout="wide-editorial"] {
+  --container-max: 1380px;
+}
+
+:root[data-layout="wide-editorial"] .section-header-center {
+  text-align: left;
+}
+
+:root[data-layout="wide-editorial"] .section-kicker-row.center {
+  justify-content: flex-start;
+}
+
+:root[data-layout="wide-editorial"] .section-display-heading.center {
+  text-align: left;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout="wide-editorial"] .work-bento-slot:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  :root[data-layout="wide-editorial"] .work-preview-viewport {
+    height: 360px;
+  }
+
+  :root[data-layout="wide-editorial"] .timeline-container {
+    max-width: 100%;
+  }
+
+  :root[data-layout="wide-editorial"] .timeline-spine {
+    left: 24px;
+    transform: none;
+  }
+
+  :root[data-layout="wide-editorial"] .timeline-node {
+    left: 24px;
+  }
+
+  :root[data-layout="wide-editorial"] .timeline-item.is-left,
+  :root[data-layout="wide-editorial"] .timeline-item.is-right {
+    justify-content: flex-start;
+    padding-left: 72px;
+    padding-right: 0;
+  }
+}
+
+/* 6. Magazine Bar — Full-Width Edge Top Bar & 8/4 Works */
+:root[data-layout="magazine-masonry"] .site-header {
+  top: 0;
+  padding: 0;
+  margin-top: 0;
+}
+
+:root[data-layout="magazine-masonry"] .header-floating-bar {
+  max-width: 100%;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  padding: 12px 28px;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout="magazine-masonry"] .skills-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout="magazine-masonry"] .work-bento-slot:nth-child(odd) {
+    grid-column: span 8;
+  }
+
+  :root[data-layout="magazine-masonry"] .work-bento-slot:nth-child(even) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout="magazine-masonry"] .clients-glass-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 7. Left-Rail Flow — Structured Rail & Horizontal Skill Rows */
+@media (min-width: 961px) {
+  :root[data-layout="sidebar-timeline"] .skills-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout="sidebar-timeline"] .skill-dashboard-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 20px 24px;
+  }
+
+  :root[data-layout="sidebar-timeline"] .timeline-spine {
+    left: 24px;
+    transform: none;
+  }
+
+  :root[data-layout="sidebar-timeline"] .timeline-node {
+    left: 24px;
+  }
+
+  :root[data-layout="sidebar-timeline"] .timeline-item.is-left,
+  :root[data-layout="sidebar-timeline"] .timeline-item.is-right {
+    justify-content: flex-start;
+    padding-left: 72px;
+    padding-right: 0;
+  }
+
+  :root[data-layout="sidebar-timeline"] .work-bento-slot:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+/* 8. Gallery Focus — Oversized Showcase Frames */
+@media (min-width: 961px) {
+  :root[data-layout="showcase-gallery"] .work-bento-slot:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  :root[data-layout="showcase-gallery"] .work-preview-viewport {
+    height: 390px;
+  }
+
+  :root[data-layout="showcase-gallery"] .freelance-showcase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  :root[data-layout="showcase-gallery"] .clients-glass-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+:root[data-layout="showcase-gallery"] .showcase-hover-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9. Single Stack — Focused 960px Reading Flow */
+:root[data-layout="minimal-stack"] {
+  --container-max: 960px;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout="minimal-stack"] .hero-asymmetric-grid,
+  :root[data-layout="minimal-stack"] .about-asymmetric-grid,
+  :root[data-layout="minimal-stack"] .contact-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  :root[data-layout="minimal-stack"] .intro-bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :root[data-layout="minimal-stack"] .intro-visual-card {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  :root[data-layout="minimal-stack"] .skills-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout="minimal-stack"] .work-bento-slot:nth-child(n) {
+    grid-column: span 12;
+  }
+
+  :root[data-layout="minimal-stack"] .work-preview-viewport {
+    height: 380px;
+  }
+
+  :root[data-layout="minimal-stack"] .freelance-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout="minimal-stack"] .clients-glass-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 10. Matrix Grid — 2-Col Experience Matrix & 4-Col Skills */
+@media (min-width: 961px) {
+  :root[data-layout="dashboard-grid"] .skills-bento-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :root[data-layout="dashboard-grid"] .timeline-spine,
+  :root[data-layout="dashboard-grid"] .timeline-node {
+    display: none;
+  }
+
+  :root[data-layout="dashboard-grid"] .timeline-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  :root[data-layout="dashboard-grid"] .timeline-item.is-left,
+  :root[data-layout="dashboard-grid"] .timeline-item.is-right {
+    padding: 0;
+    justify-content: stretch;
+  }
+
+  :root[data-layout="dashboard-grid"] .work-bento-slot:nth-child(n) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout="dashboard-grid"] .work-preview-viewport {
+    height: 260px;
+  }
+
+  :root[data-layout="dashboard-grid"] .intro-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   Per-Section Layout Overrides (:root[data-layout-<section>="..."])
+   ============================================================ */
+
+/* 1. Header Layouts */
+:root[data-layout-header="floating-pill"] .site-header {
+  top: 14px;
+  padding: 0 20px;
+  margin-top: 14px;
+}
+
+:root[data-layout-header="floating-pill"] .header-floating-bar {
+  max-width: var(--container-max);
+  border-radius: 999px !important;
+}
+
+:root[data-layout-header="full-width"] .site-header {
+  top: 0;
+  padding: 0;
+  margin-top: 0;
+}
+
+:root[data-layout-header="full-width"] .header-floating-bar {
+  max-width: 100%;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  padding: 12px 28px;
+}
+
+@media (min-width: 1121px) {
+  :root[data-layout-header="centered-nav"] .header-floating-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    border-radius: 26px !important;
+    padding: 12px 22px;
+  }
+
+  :root[data-layout-header="centered-nav"] .header-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-glass);
+  }
+}
+
+:root[data-layout-header="compact"] .site-header {
+  top: 8px;
+  margin-top: 8px;
+}
+
+:root[data-layout-header="compact"] .header-floating-bar {
+  padding: 6px 14px;
+}
+
+:root[data-layout-header="compact"] .header-logo img {
+  height: 42px;
+}
+
+/* 2. Hero Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-hero="split-right"] .hero-asymmetric-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  :root[data-layout-hero="split-right"] .hero-intro-col {
+    order: 1;
+  }
+
+  :root[data-layout-hero="split-right"] .hero-visual-col {
+    order: 2;
+  }
+
+  :root[data-layout-hero="split-left"] .hero-asymmetric-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  :root[data-layout-hero="split-left"] .hero-intro-col {
+    order: 2;
+  }
+
+  :root[data-layout-hero="split-left"] .hero-visual-col {
+    order: 1;
+  }
+}
+
+:root[data-layout-hero="centered"] .hero-headline-block,
+:root[data-layout-hero="centered"] .hero-intro-col {
+  align-items: center;
+  text-align: center;
+}
+
+:root[data-layout-hero="centered"] .hero-eyebrow-row,
+:root[data-layout-hero="centered"] .hero-identity-row,
+:root[data-layout-hero="centered"] .hero-actions-row,
+:root[data-layout-hero="centered"] .hero-social-strip {
+  justify-content: center;
+}
+
+:root[data-layout-hero="centered"] .hero-bio-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 961px) {
+  :root[data-layout-hero="centered"] .hero-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  :root[data-layout-hero="centered"] .hero-visual-col {
+    order: -1;
+  }
+
+  :root[data-layout-hero="stacked"] .hero-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  :root[data-layout-hero="stacked"] .hero-visual-col {
+    order: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* 3. Intro Strip Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-intro="bento-3col"] .intro-bento-grid {
+    grid-template-columns: 1.35fr 1fr 0.72fr;
+  }
+
+  :root[data-layout-intro="reversed-3col"] .intro-bento-grid {
+    grid-template-columns: 0.72fr 1fr 1.35fr;
+  }
+
+  :root[data-layout-intro="reversed-3col"] .intro-services-card {
+    order: 3;
+  }
+
+  :root[data-layout-intro="reversed-3col"] .intro-contact-card {
+    order: 2;
+  }
+
+  :root[data-layout-intro="reversed-3col"] .intro-visual-card {
+    order: 1;
+  }
+
+  :root[data-layout-intro="split-2col"] .intro-bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :root[data-layout-intro="split-2col"] .intro-visual-card {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  :root[data-layout-intro="stacked-1col"] .intro-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 4. About Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-about="split-right"] .about-asymmetric-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  :root[data-layout-about="split-right"] .about-left-col {
+    order: 1;
+  }
+
+  :root[data-layout-about="split-right"] .about-right-col {
+    order: 2;
+  }
+
+  :root[data-layout-about="split-left"] .about-asymmetric-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  :root[data-layout-about="split-left"] .about-left-col {
+    order: 2;
+  }
+
+  :root[data-layout-about="split-left"] .about-right-col {
+    order: 1;
+  }
+
+  :root[data-layout-about="centered-stack"] .about-asymmetric-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  :root[data-layout-about="centered-stack"] .about-left-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  :root[data-layout-about="centered-stack"] .about-left-col .section-kicker-row,
+  :root[data-layout-about="centered-stack"] .about-actions-row {
+    justify-content: center;
+  }
+
+  :root[data-layout-about="compact-2col"] .about-asymmetric-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* 5. Skills Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-skills="grid-5col"] .skills-bento-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  :root[data-layout-skills="grid-4col"] .skills-bento-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :root[data-layout-skills="grid-3col"] .skills-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout-skills="rows-2col"] .skills-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout-skills="rows-2col"] .skill-dashboard-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 20px 24px;
+  }
+}
+
+/* 6. Experience Timeline Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-experience="zigzag"] .timeline-spine {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  :root[data-layout-experience="left-rail"] .timeline-spine {
+    left: 24px;
+    right: auto;
+    transform: none;
+  }
+
+  :root[data-layout-experience="left-rail"] .timeline-node {
+    left: 24px;
+    right: auto;
+  }
+
+  :root[data-layout-experience="left-rail"] .timeline-item.is-left,
+  :root[data-layout-experience="left-rail"] .timeline-item.is-right {
+    justify-content: flex-start;
+    padding-left: 72px;
+    padding-right: 0;
+  }
+
+  :root[data-layout-experience="right-rail"] .timeline-spine {
+    left: auto;
+    right: 24px;
+    transform: none;
+  }
+
+  :root[data-layout-experience="right-rail"] .timeline-node {
+    left: auto;
+    right: 2px;
+    transform: none;
+  }
+
+  :root[data-layout-experience="right-rail"] .timeline-item.is-left,
+  :root[data-layout-experience="right-rail"] .timeline-item.is-right {
+    justify-content: flex-end;
+    padding-left: 0;
+    padding-right: 72px;
+  }
+
+  :root[data-layout-experience="matrix-2col"] .timeline-spine,
+  :root[data-layout-experience="matrix-2col"] .timeline-node {
+    display: none;
+  }
+
+  :root[data-layout-experience="matrix-2col"] .timeline-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  :root[data-layout-experience="matrix-2col"] .timeline-item.is-left,
+  :root[data-layout-experience="matrix-2col"] .timeline-item.is-right {
+    padding: 0;
+    justify-content: stretch;
+  }
+}
+
+/* 7. Latest Works Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-works="grid-3col"] .work-bento-slot:nth-child(n) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout-works="grid-3col"] .work-preview-viewport {
+    height: 260px;
+  }
+
+  :root[data-layout-works="grid-2col"] .work-bento-slot:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  :root[data-layout-works="grid-2col"] .work-preview-viewport {
+    height: 350px;
+  }
+
+  :root[data-layout-works="editorial-8-4"] .work-bento-slot:nth-child(odd) {
+    grid-column: span 8;
+  }
+
+  :root[data-layout-works="editorial-8-4"] .work-bento-slot:nth-child(even) {
+    grid-column: span 4;
+  }
+
+  :root[data-layout-works="stack-1col"] .work-bento-slot:nth-child(n) {
+    grid-column: span 12;
+  }
+
+  :root[data-layout-works="stack-1col"] .work-preview-viewport {
+    height: 390px;
+  }
+}
+
+/* 8. Freelance Work Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-freelance="grid-3col"] .freelance-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout-freelance="grid-2col"] .freelance-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout-freelance="grid-4col"] .freelance-showcase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+:root[data-layout-freelance="showcase-first"] .freelance-section {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-layout-freelance="showcase-first"] .freelance-section > .container:first-child {
+  order: 1;
+}
+
+:root[data-layout-freelance="showcase-first"] .freelance-section > .container:last-child {
+  order: 2;
+  margin-bottom: 34px;
+}
+
+:root[data-layout-freelance="showcase-first"] .freelance-section > .freelance-marquee-shell {
+  order: 3;
+  padding: 18px 0 0;
+}
+
+/* 9. Clients Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-clients="grid-6col"] .clients-glass-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  :root[data-layout-clients="grid-4col"] .clients-glass-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :root[data-layout-clients="grid-3col"] .clients-glass-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout-clients="grid-2col"] .clients-glass-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 10. Contact Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-contact="split-right"] .contact-grid-modern {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  :root[data-layout-contact="split-right"] .contact-left-col {
+    order: 1;
+  }
+
+  :root[data-layout-contact="split-right"] .contact-right-col {
+    order: 2;
+  }
+
+  :root[data-layout-contact="split-left"] .contact-grid-modern {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  :root[data-layout-contact="split-left"] .contact-left-col {
+    order: 2;
+  }
+
+  :root[data-layout-contact="split-left"] .contact-right-col {
+    order: 1;
+  }
+
+  :root[data-layout-contact="centered"] .contact-grid-modern {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  :root[data-layout-contact="centered"] .contact-left-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  :root[data-layout-contact="centered"] .contact-left-col .section-kicker-row,
+  :root[data-layout-contact="centered"] .contact-primary-actions,
+  :root[data-layout-contact="centered"] .quick-form-actions {
+    justify-content: center;
+  }
+
+  :root[data-layout-contact="centered"] .contact-quick-form {
+    width: min(620px, 100%);
+  }
+
+  :root[data-layout-contact="equal-2col"] .contact-grid-modern {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* 11. Footer Layouts */
+:root[data-layout-footer="centered"] .footer-top-row,
+:root[data-layout-footer="centered"] .footer-bottom-row {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+:root[data-layout-footer="centered"] .footer-links {
+  justify-content: center;
+}
+
+:root[data-layout-footer="reversed"] .footer-logo {
+  order: 3;
+}
+
+:root[data-layout-footer="reversed"] .footer-links {
+  order: 2;
+}
+
+:root[data-layout-footer="reversed"] .footer-back-top {
+  order: 1;
+}
+
+:root[data-layout-footer="compact"] .site-footer {
+  padding: 26px 0 22px;
+}
+
+:root[data-layout-footer="compact"] .footer-gradient-divider {
+  margin-bottom: 20px;
+}
+
+:root[data-layout-footer="compact"] .footer-logo img {
+  height: 68px;
+}

@@ -5,6 +5,12 @@ import AnimatedCounter from './AnimatedCounter';
 import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import {
+  DEFAULT_ABOUT_FLOAT_ICONS,
+  DEFAULT_ABOUT_STACK,
+  getTechMeta,
+  parseTechList,
+} from '../data/techStackCatalog';
 
 export default function About({ profile, onOpenCv }) {
   const sectionRef = useRef(null);
@@ -148,19 +154,27 @@ export default function About({ profile, onOpenCv }) {
                 <img src={profile.aboutPortrait} alt={profile.heroName} />
               </div>
 
-              <div className="about-float-icon af-code" aria-hidden="true">
-                <i className="fa-solid fa-code" />
-              </div>
-              <div className="about-float-icon af-php" aria-hidden="true">
-                <i className="fa-brands fa-php" />
-              </div>
-              <div className="about-float-icon af-server" aria-hidden="true">
-                <i className="fa-solid fa-server" />
-              </div>
+              {parseTechList(profile.aboutFloatIcons, DEFAULT_ABOUT_FLOAT_ICONS).map(
+                (iconLabel, idx) => {
+                  const meta = getTechMeta(iconLabel);
+                  return (
+                    <div
+                      key={`${iconLabel}-${idx}`}
+                      className={`about-float-icon af-slot-${idx % 8}`}
+                      title={meta.label}
+                      aria-hidden="true"
+                    >
+                      <i className={meta.icon} style={{ color: meta.color }} />
+                    </div>
+                  );
+                }
+              )}
 
               <div className="about-stack-chip glass-panel" aria-hidden="true">
                 <span className="pulse-dot" />
-                <span>Core PHP · WordPress · React · Laravel</span>
+                <span>
+                  {parseTechList(profile.aboutStackTags, DEFAULT_ABOUT_STACK).join(' · ')}
+                </span>
               </div>
             </div>
 
