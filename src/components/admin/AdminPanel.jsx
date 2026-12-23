@@ -156,6 +156,8 @@ export default function AdminPanel({
   const [loadingData, setLoadingData] = useState(false);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState({ type: '', text: '' });
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const [profileForm, setProfileForm] = useState({});
   const [profileFiles, setProfileFiles] = useState({});
@@ -183,9 +185,30 @@ export default function AdminPanel({
     confirm_password: '',
   });
 
-  const notify = (type, text) => {
-    setToast({ type, text });
+  const notify = useCallback((type, text) => {
+    setToast({ type, text, id: Date.now() });
+  }, []);
+
+  useEffect(() => {
+    if (!toast.text || toast.type === 'error') return undefined;
+    const timer = window.setTimeout(() => {
+      setToast({ type: '', text: '' });
+    }, 4500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const isValidHttpUrl = (val) => {
+    const trimmed = String(val || '').trim();
+    if (!trimmed) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
   };
+
+  const isValidEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
 
   const loadDashboard = useCallback(async () => {
     setLoadingData(true);
@@ -294,6 +317,14 @@ export default function AdminPanel({
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (!loginForm.username.trim()) {
+      setLoginError('Validation error: Please enter your admin username.');
+      return;
+    }
+    if (!loginForm.password) {
+      setLoginError('Validation error: Please enter your password.');
+      return;
+    }
     setLoggingIn(true);
     setLoginError('');
     try {
@@ -304,6 +335,7 @@ export default function AdminPanel({
       });
       setUser(data.user);
       setLoginForm((prev) => ({ ...prev, password: '' }));
+      notify('success', 'Signed in successfully.');
       await loadDashboard();
     } catch (err) {
       setLoginError(
@@ -321,10 +353,52 @@ export default function AdminPanel({
       // ignore
     }
     setUser(null);
+    notify('info', 'Signed out successfully.');
   };
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
+
+    if (activeTab === 'languages') {
+      if (aboutStackList.length === 0) {
+        notify('error', 'Validation error: Select at least one About stack language.');
+        return;
+      }
+      if (heroChipsList.length === 0) {
+        notify('error', 'Validation error: Select at least one Hero floating chip.');
+        return;
+      }
+      if (aboutIconsList.length === 0) {
+        notify('error', 'Validation error: Select at least one About portrait floating icon.');
+        return;
+      }
+    } else {
+      if (!String(profileForm.site_title || '').trim()) {
+        notify('error', 'Validation error: Site Title is required.');
+        return;
+      }
+      if (!String(profileForm.hero_title || '').trim() || !String(profileForm.hero_name || '').trim()) {
+        notify('error', 'Validation error: Hero Heading and Hero Name are required.');
+        return;
+      }
+      if (!isValidEmail(profileForm.email)) {
+        notify('error', 'Validation error: Please enter a valid email address.');
+        return;
+      }
+      if (!String(profileForm.phone || '').trim()) {
+        notify('error', 'Validation error: Phone number is required.');
+        return;
+      }
+      if (
+        !isValidHttpUrl(profileForm.whatsapp_url) ||
+        !isValidHttpUrl(profileForm.linkedin_url) ||
+        !isValidHttpUrl(profileForm.github_url)
+      ) {
+        notify('error', 'Validation error: Social URLs must start with http:// or https://.');
+        return;
+      }
+    }
+
     setSaving(true);
     try {
       const fd = new FormData();
@@ -340,16 +414,86 @@ export default function AdminPanel({
       setProfileFiles({});
       await loadDashboard();
       if (onDataChanged) onDataChanged();
-      notify('success', res.message);
+      notify(
+        'success',
+        activeTab === 'languages'
+          ? 'Languages & tech stack saved successfully.'
+          : res.message || 'Profile updated successfully.'
+      );
     } catch (err) {
-      notify('error', err.message);
+      notify('error', err.message || 'Failed to save changes.');
     } finally {
       setSaving(false);
     }
   };
 
+  const validateCrudForm = () => {
+    if (activeTab === 'skills') {
+      if (!String(crudForm.name || '').trim()) {
+        return 'Validation error: Skill Name is required.';
+      }
+      const pct = Number(crudForm.percentage);
+      if (crudForm.percentage === '' || Number.isNaN(pct) || pct < 0 || pct > 100) {
+        return 'Validation error: Skill Percentage must be between 0 and 100.';
+      }
+      if (!String(crudForm.icon_path || '').trim() && !crudFile) {
+        return 'Validation error: Please provide an Icon Path or upload a skill icon.';
+      }
+    } else if (activeTab === 'experiences') {
+      if (!String(crudForm.period || '').trim()) {
+        return 'Validation error: Period is required (e.g. 2026 - PRESENT).';
+      }
+      if (!String(crudForm.title || '').trim()) {
+        return 'Validation error: Role / Degree Title is required.';
+      }
+      if (!String(crudForm.organization || '').trim()) {
+        return 'Validation error: Company / University is required.';
+      }
+    } else if (activeTab === 'latest_works') {
+      if (!String(crudForm.title || '').trim()) {
+        return 'Validation error: Project Title is required.';
+      }
+      if (!String(crudForm.image_path || '').trim() && !crudFile) {
+        return 'Validation error: Please provide an Image Path or upload a screenshot.';
+      }
+      if (!isValidHttpUrl(crudForm.project_url)) {
+        return 'Validation error: Live Preview URL must start with http:// or https://.';
+      }
+    } else if (activeTab === 'freelance_works') {
+      if (!String(crudForm.title || '').trim()) {
+        return 'Validation error: Title is required.';
+      }
+      if (!String(crudForm.image_path || '').trim() && !crudFile) {
+        return 'Validation error: Please provide an Image Path or upload an image.';
+      }
+      if (!isValidHttpUrl(crudForm.project_url)) {
+        return 'Validation error: Live Preview URL must start with http:// or https://.';
+      }
+    } else if (activeTab === 'clients') {
+      if (!String(crudForm.name || '').trim()) {
+        return 'Validation error: Client Name is required.';
+      }
+      if (!String(crudForm.logo_path || '').trim() && !crudFile) {
+        return 'Validation error: Please provide a Logo Path or upload a logo image.';
+      }
+      if (!isValidHttpUrl(crudForm.website_url)) {
+        return 'Validation error: Website URL must start with http:// or https://.';
+      }
+    }
+    return '';
+  };
+
   const handleSaveCrud = async (e) => {
     e.preventDefault();
+    const validationErr = validateCrudForm();
+    if (validationErr) {
+      notify('error', validationErr);
+      return;
+    }
+
+    const isUpdate = Boolean(crudForm.id);
+    const itemLabel = crudForm.title || crudForm.name || 'Item';
+
     setSaving(true);
     try {
       const fd = new FormData();
@@ -368,16 +512,59 @@ export default function AdminPanel({
       setCrudFile(null);
       await loadDashboard();
       if (onDataChanged) onDataChanged();
-      notify('success', res.message);
+      notify(
+        'success',
+        res.message || `${isUpdate ? 'Updated' : 'Added'} "${itemLabel}" successfully.`
+      );
     } catch (err) {
-      notify('error', err.message);
+      notify('error', err.message || 'Failed to save item.');
     } finally {
       setSaving(false);
     }
   };
 
+  const requestDeleteConfirm = (resource, id, label) => {
+    setPendingDelete({
+      resource,
+      id,
+      label: label || 'this item',
+    });
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
+    try {
+      const res = await postJsonOrForm('/api/admin/crud.php', {
+        resource: pendingDelete.resource,
+        action: 'delete',
+        id: pendingDelete.id,
+      });
+      const deletedLabel = pendingDelete.label;
+      if (crudForm.id && Number(crudForm.id) === Number(pendingDelete.id)) {
+        setCrudForm({ ...EMPTY_FORMS[activeTab] });
+        setCrudFile(null);
+      }
+      setPendingDelete(null);
+      await loadDashboard();
+      if (onDataChanged) onDataChanged();
+      notify('success', res.message || `Deleted "${deletedLabel}" successfully.`);
+    } catch (err) {
+      notify('error', err.message || 'Failed to delete item.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    const label = pendingDelete?.label;
+    setPendingDelete(null);
+    notify('info', label ? `Delete cancelled for "${label}".` : 'Delete cancelled.');
+  };
+
   const handleCrudAction = async (resource, action, id, extra = {}) => {
-    if (action === 'delete' && !window.confirm('Delete this item permanently?')) {
+    if (action === 'delete') {
+      requestDeleteConfirm(resource, id, extra.label);
       return;
     }
     try {
@@ -450,13 +637,27 @@ export default function AdminPanel({
         is_active: Number(item.is_active ?? 1),
       });
     }
+    const label = item.title || item.name || 'Item';
+    notify('info', `Editing "${label}". Update fields and click Update Item.`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handlePasswordChange = async (e) => {
     e.preventDefault();
+    if (!pwForm.current_password) {
+      notify('error', 'Validation error: Current Password is required.');
+      return;
+    }
+    if (pwForm.new_password.length < 6) {
+      notify('error', 'Validation error: New Password must be at least 6 characters.');
+      return;
+    }
     if (pwForm.new_password !== pwForm.confirm_password) {
-      notify('error', 'New password and confirmation do not match.');
+      notify('error', 'Validation error: New password and confirmation do not match.');
+      return;
+    }
+    if (pwForm.new_password === pwForm.current_password) {
+      notify('error', 'Validation error: New password must be different from current password.');
       return;
     }
     setSaving(true);
@@ -467,9 +668,9 @@ export default function AdminPanel({
         new_password: pwForm.new_password,
       });
       setPwForm({ current_password: '', new_password: '', confirm_password: '' });
-      notify('success', res.message);
+      notify('success', res.message || 'Password updated successfully.');
     } catch (err) {
-      notify('error', err.message);
+      notify('error', err.message || 'Failed to update password.');
     } finally {
       setSaving(false);
     }
@@ -478,6 +679,13 @@ export default function AdminPanel({
   const handleSaveAppearance = async (e) => {
     if (e) e.preventDefault();
     if (!themeSettings) return;
+    if (
+      themeSettings.customAccent &&
+      !/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(themeSettings.customAccent.trim())
+    ) {
+      notify('error', 'Validation error: Custom accent color must be a valid hex code (e.g. #4169FF).');
+      return;
+    }
     setSaving(true);
     try {
       const res = await postJsonOrForm('/api/admin/appearance.php', {
@@ -556,12 +764,18 @@ export default function AdminPanel({
 
   const addCustomProfileTechItem = (field, fallbackList, inputVal, clearInput) => {
     const clean = String(inputVal || '').trim();
-    if (!clean) return;
-    const current = parseTechList(profileForm[field], fallbackList);
-    if (!current.some((item) => item.toLowerCase() === clean.toLowerCase())) {
-      setProfileForm({ ...profileForm, [field]: [...current, clean].join(', ') });
+    if (!clean) {
+      notify('error', 'Validation error: Please enter a name before clicking Add.');
+      return;
     }
+    const current = parseTechList(profileForm[field], fallbackList);
+    if (current.some((item) => item.toLowerCase() === clean.toLowerCase())) {
+      notify('error', `Validation error: "${clean}" is already selected.`);
+      return;
+    }
+    setProfileForm({ ...profileForm, [field]: [...current, clean].join(', ') });
     clearInput('');
+    notify('success', `Added "${clean}". Click Save Languages to publish.`);
   };
 
   const resetLanguagesToDefault = () => {
@@ -598,7 +812,7 @@ export default function AdminPanel({
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="admin-form">
+          <form onSubmit={handleLogin} className="admin-form" noValidate>
             <label className="admin-field">
               <span>Username</span>
               <input
@@ -695,7 +909,7 @@ export default function AdminPanel({
           {loadingData && <div className="admin-muted">Refreshing records from MySQL...</div>}
 
           {activeTab === 'appearance' && themeSettings && (
-            <form onSubmit={handleSaveAppearance} className="admin-card glass-panel admin-form">
+            <form onSubmit={handleSaveAppearance} className="admin-card glass-panel admin-form" noValidate>
               <div className="admin-card-head">
                 <div>
                   <h2>Site Theme, Design &amp; Layout (Admin Only)</h2>
@@ -1145,7 +1359,7 @@ export default function AdminPanel({
           )}
 
           {activeTab === 'languages' && (
-            <form onSubmit={handleSaveProfile} className="admin-card glass-panel admin-form">
+            <form onSubmit={handleSaveProfile} className="admin-card glass-panel admin-form" noValidate>
               <div className="admin-card-head">
                 <div>
                   <h2>Languages &amp; Tech Stack Selector</h2>
@@ -1461,7 +1675,7 @@ export default function AdminPanel({
           )}
 
           {activeTab === 'profile' && (
-            <form onSubmit={handleSaveProfile} className="admin-card glass-panel admin-form">
+            <form onSubmit={handleSaveProfile} className="admin-card glass-panel admin-form" noValidate>
               <div className="admin-card-head">
                 <h2>Site Profile, Hero, About &amp; CV</h2>
                 <button type="submit" className="btn-primary-glow btn-sm" disabled={saving}>
@@ -1649,7 +1863,7 @@ export default function AdminPanel({
 
           {EMPTY_FORMS[activeTab] && (
             <>
-              <form onSubmit={handleSaveCrud} className="admin-card glass-panel admin-form">
+              <form onSubmit={handleSaveCrud} className="admin-card glass-panel admin-form" noValidate>
                 <div className="admin-card-head">
                   <h2>
                     {crudForm.id ? 'Edit Item' : 'Add New'}{' '}
@@ -1662,6 +1876,7 @@ export default function AdminPanel({
                       onClick={() => {
                         setCrudForm({ ...EMPTY_FORMS[activeTab] });
                         setCrudFile(null);
+                        notify('info', 'Edit cancelled.');
                       }}
                     >
                       Cancel Edit
@@ -2008,7 +2223,11 @@ export default function AdminPanel({
                         onMoveDown={() => handleReorder(idx, idx + 1)}
                         onEdit={() => handleEditItem(item)}
                         onToggle={() => handleCrudAction(activeTab, 'toggle', item.id)}
-                        onDelete={() => handleCrudAction(activeTab, 'delete', item.id)}
+                        onDelete={() =>
+                          handleCrudAction(activeTab, 'delete', item.id, {
+                            label: rowProps.title,
+                          })
+                        }
                       />
                     );
                   })}
@@ -2054,7 +2273,11 @@ export default function AdminPanel({
                           <button
                             type="button"
                             className="btn-glass-ghost btn-sm admin-danger"
-                            onClick={() => handleCrudAction('messages', 'delete', msg.id)}
+                            onClick={() =>
+                              handleCrudAction('messages', 'delete', msg.id, {
+                                label: `message from ${msg.name || 'visitor'}`,
+                              })
+                            }
                           >
                             Delete
                           </button>
@@ -2068,7 +2291,7 @@ export default function AdminPanel({
           )}
 
           {activeTab === 'account' && (
-            <form onSubmit={handlePasswordChange} className="admin-card glass-panel admin-form">
+            <form onSubmit={handlePasswordChange} className="admin-card glass-panel admin-form" noValidate>
               <div className="admin-card-head">
                 <h2>Change Admin Password</h2>
               </div>
@@ -2112,6 +2335,72 @@ export default function AdminPanel({
           )}
         </main>
       </div>
+
+      {toast.text && (
+        <div className={`admin-floating-toast ${toast.type}`} role="status" aria-live="polite">
+          <i
+            className={`fa-solid ${
+              toast.type === 'error'
+                ? 'fa-circle-exclamation'
+                : toast.type === 'info'
+                ? 'fa-circle-info'
+                : 'fa-circle-check'
+            }`}
+            aria-hidden="true"
+          />
+          <span>{toast.text}</span>
+          <button
+            type="button"
+            className="admin-toast-close"
+            onClick={() => setToast({ type: '', text: '' })}
+            aria-label="Dismiss message"
+          >
+            <i className="fa-solid fa-xmark" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {pendingDelete && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm deletion"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !deleting) handleCancelDelete();
+          }}
+        >
+          <div className="admin-confirm-card glass-panel">
+            <div className="admin-confirm-icon">
+              <i className="fa-solid fa-triangle-exclamation" aria-hidden="true" />
+            </div>
+            <h3>Confirm Delete</h3>
+            <p className="admin-muted">
+              Are you sure you want to permanently delete{' '}
+              <strong>&ldquo;{pendingDelete.label}&rdquo;</strong>? This action cannot be undone.
+            </p>
+            <div className="admin-confirm-actions">
+              <button
+                type="button"
+                className="btn-glass-ghost btn-sm"
+                onClick={handleCancelDelete}
+                disabled={deleting}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn-primary-glow btn-sm admin-confirm-delete-btn"
+                onClick={handleConfirmDelete}
+                disabled={deleting}
+              >
+                <i className="fa-solid fa-trash" aria-hidden="true" />
+                <span>{deleting ? 'Deleting...' : 'Yes, Delete'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

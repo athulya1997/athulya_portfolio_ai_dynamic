@@ -12,28 +12,43 @@ export default function Contact({ profile }) {
   const [submitStatus, setSubmitStatus] = useState({ type: '', text: '' });
   const [submitting, setSubmitting] = useState(false);
 
+  const validateQuickContact = () => {
+    if (!senderName.trim()) {
+      setSubmitStatus({ type: 'error', text: 'Please enter your name first.' });
+      return false;
+    }
+    if (senderEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim())) {
+      setSubmitStatus({ type: 'error', text: 'Please enter a valid email address.' });
+      return false;
+    }
+    if (!messageText.trim()) {
+      setSubmitStatus({ type: 'error', text: 'Please enter your project message.' });
+      return false;
+    }
+    return true;
+  };
+
   const handleQuickWhatsApp = (e) => {
     e.preventDefault();
+    if (!validateQuickContact()) return;
     const trimmedMsg = messageText.trim();
-    const intro = senderName.trim() ? `Hi Athulya, I am ${senderName.trim()}. ` : 'Hi Athulya, ';
-    const fullText = encodeURIComponent(`${intro}${trimmedMsg || "I'd like to discuss a project."}`);
+    const intro = `Hi Athulya, I am ${senderName.trim()}. `;
+    const fullText = encodeURIComponent(`${intro}${trimmedMsg}`);
     const baseUrl = profile.whatsappUrl ? profile.whatsappUrl.split('?')[0] : 'https://wa.me/918078832859';
+    setSubmitStatus({ type: 'success', text: 'Opening WhatsApp with your message...' });
     window.open(`${baseUrl}?text=${fullText}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleQuickEmail = () => {
-    const subject = encodeURIComponent(
-      senderName.trim() ? `Project Inquiry from ${senderName.trim()}` : 'Project Inquiry'
-    );
-    const body = encodeURIComponent(messageText.trim() || 'Hi Athulya,\n\n');
+    if (!validateQuickContact()) return;
+    const subject = encodeURIComponent(`Project Inquiry from ${senderName.trim()}`);
+    const body = encodeURIComponent(messageText.trim());
+    setSubmitStatus({ type: 'success', text: 'Opening your email app...' });
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };
 
   const handleSaveMessage = async () => {
-    if (!senderName.trim() || !messageText.trim()) {
-      setSubmitStatus({ type: 'error', text: 'Please enter your name and message first.' });
-      return;
-    }
+    if (!validateQuickContact()) return;
     setSubmitting(true);
     setSubmitStatus({ type: '', text: '' });
     try {
