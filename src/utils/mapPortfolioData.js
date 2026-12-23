@@ -59,6 +59,10 @@ export function mapDbPayloadToPortfolio(json, fallback) {
       footerLogo: p.brand_logo_footer || fb.footerLogo,
       mobileMenuLogo: p.brand_logo_header || fb.mobileMenuLogo,
       heroTitle: p.hero_title || fb.heroTitle,
+      heroSubtitleRoles:
+        p.hero_subtitle_roles !== undefined && p.hero_subtitle_roles !== null
+          ? p.hero_subtitle_roles
+          : fb.heroSubtitleRoles,
       heroName: p.hero_name || fb.heroName,
       heroBio: p.hero_bio || fb.heroBio,
       heroAvatar: p.hero_image || fb.heroAvatar,
@@ -121,8 +125,22 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           description: w.description || '',
           image: w.image_path,
           projectUrl: w.project_url || '',
+          sourceCodeUrl: w.source_code_url || '',
+          adminUrl: w.admin_url || '',
         }))
       : fallback.works,
+    mobileApps: Array.isArray(json.mobileApps)
+      ? json.mobileApps.map((app) => ({
+          id: Number(app.id),
+          name: app.name,
+          platform: app.platform || 'Flutter',
+          description: app.description || '',
+          image: app.image_path,
+          sourceCodeUrl: app.source_code_url || '',
+          liveUrl: app.live_url || '',
+          adminUrl: app.admin_url || '',
+        }))
+      : fallback.mobileApps || [],
     freelanceCarousel: Array.isArray(json.freelanceCarousel)
       ? json.freelanceCarousel.map((f) => ({
           id: Number(f.id),

@@ -22,6 +22,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import LatestWorks from './components/LatestWorks';
+import MobileApps from './components/MobileApps';
 import FreelanceWork from './components/FreelanceWork';
 import Clients from './components/Clients';
 import Contact from './components/Contact';
@@ -103,6 +104,7 @@ export default function App() {
     skills,
     experiences,
     works,
+    mobileApps,
     freelanceCarousel,
     freelanceShowcase,
     clients,
@@ -199,6 +201,7 @@ export default function App() {
           <Skills skills={skills} />
           <Experience experiences={experiences} />
           <LatestWorks works={works} onSelectWork={setSelectedWork} />
+          <MobileApps apps={mobileApps} onSelectWork={setSelectedWork} />
           <FreelanceWork
             carouselItems={freelanceCarousel}
             showcaseItems={freelanceShowcase}

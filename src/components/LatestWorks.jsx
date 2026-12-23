@@ -6,6 +6,14 @@ import TiltCard from './TiltCard';
 
 const FEATURED_COUNT = 6;
 
+function normalizeExternalUrl(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return '';
+  if (/^https?:\/\//i.test(val)) return val;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) return `https://${val}`;
+  return '';
+}
+
 function getBentoSpanClass(idx) {
   const pattern = idx % 6;
   if (pattern === 0) return 'bento-span-large';
@@ -54,73 +62,109 @@ export default function LatestWorks({ works, onSelectWork }) {
         </div>
 
         <div className="works-bento-grid">
-          {visibleWorks.map((work, idx) => (
-            <motion.div
-              key={work.id}
-              className={`work-bento-slot ${getBentoSpanClass(idx)}`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.6,
-                delay: (idx % 6) * 0.06,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <TiltCard
-                as="article"
-                className="work-bento-card glass-panel"
-                maxTilt={5}
-                data-cursor="view"
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${work.title}`}
-                onClick={() =>
-                  onSelectWork({
-                    img: work.image,
-                    title: work.title,
-                    url: work.projectUrl,
-                  })
-                }
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
+          {visibleWorks.map((work, idx) => {
+            const sourceCodeUrl = normalizeExternalUrl(work.sourceCodeUrl);
+            const previewUrl = normalizeExternalUrl(work.projectUrl);
+            const adminUrl = normalizeExternalUrl(work.adminUrl);
+
+            return (
+              <motion.div
+                key={work.id}
+                className={`work-bento-slot ${getBentoSpanClass(idx)}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.6,
+                  delay: (idx % 6) * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <TiltCard
+                  as="article"
+                  className="work-bento-card glass-panel"
+                  maxTilt={5}
+                  data-cursor="view"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${work.title}`}
+                  onClick={() =>
                     onSelectWork({
                       img: work.image,
                       title: work.title,
-                      url: work.projectUrl,
-                    });
+                      url: previewUrl,
+                      sourceCodeUrl,
+                      adminUrl,
+                    })
                   }
-                }}
-              >
-                {/* Device Mockup Browser Top Chrome */}
-                <div className="work-mockup-chrome" aria-hidden="true">
-                  <div className="chrome-dots">
-                    <span />
-                    <span />
-                    <span />
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectWork({
+                        img: work.image,
+                        title: work.title,
+                        url: previewUrl,
+                        sourceCodeUrl,
+                        adminUrl,
+                      });
+                    }
+                  }}
+                >
+                  {/* Device Mockup Browser Top Chrome */}
+                  <div className="work-mockup-chrome" aria-hidden="true">
+                    <div className="chrome-dots">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="chrome-address">{work.title}</div>
+                    <span className="chrome-index">#{String(idx + 1).padStart(2, '0')}</span>
                   </div>
-                  <div className="chrome-address">{work.title}</div>
-                  <span className="chrome-index">#{String(idx + 1).padStart(2, '0')}</span>
-                </div>
 
-                {/* Preview Viewport */}
-                <div className="work-preview-viewport">
-                  <img src={work.image} alt={work.title} loading="lazy" />
-                  <div className="work-gradient-overlay" />
+                  {/* Preview Viewport */}
+                  <div className="work-preview-viewport">
+                    <img src={work.image} alt={work.title} loading="lazy" />
+                    <div className="work-gradient-overlay" />
 
-                  <div className="work-hover-content">
-                    <span className="work-tag-chip">Web Project</span>
-                    <h3 className="work-card-title">{work.title}</h3>
-                    <span className="work-view-pill">
-                      <span>View Project</span>
-                      <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-                    </span>
+                    <div className="work-hover-content">
+                      <span className="work-tag-chip">{work.category || 'Web Project'}</span>
+                      <h3 className="work-card-title">{work.title}</h3>
+                      <div className="work-hover-actions">
+                        <span className="work-view-pill">
+                          <span>{previewUrl ? 'View Project' : 'View Image'}</span>
+                          <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                        </span>
+                        {sourceCodeUrl && (
+                          <a
+                            href={sourceCodeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="work-view-pill work-source-pill"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <i className="fa-brands fa-github" aria-hidden="true" />
+                            <span>Source Code</span>
+                          </a>
+                        )}
+                        {adminUrl && (
+                          <a
+                            href={adminUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="work-view-pill work-admin-pill"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <i className="fa-solid fa-user-shield" aria-hidden="true" />
+                            <span>Admin Portal</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </TiltCard>
-            </motion.div>
-          ))}
+                </TiltCard>
+              </motion.div>
+            );
+          })}
         </div>
 
         {hasMore && (

@@ -8,6 +8,8 @@ $admin = requireAdmin();
 try {
     $pdo = getDB();
     ensureProfileTechColumns($pdo);
+    ensureMobileAppsTable($pdo);
+    ensureLatestWorksSourceColumn($pdo);
 
     $profile = $pdo->query('SELECT * FROM site_profile WHERE id = 1')->fetch() ?: null;
     if ($profile) {
@@ -32,6 +34,12 @@ try {
     }
     unset($work);
 
+    $mobileApps = $pdo->query('SELECT * FROM mobile_apps ORDER BY sort_order ASC, id ASC')->fetchAll();
+    foreach ($mobileApps as &$app) {
+        $app['image_path'] = normalizeAssetUrl((string) ($app['image_path'] ?? ''));
+    }
+    unset($app);
+
     $freelance = $pdo->query('SELECT * FROM freelance_works ORDER BY sort_order ASC, id ASC')->fetchAll();
     foreach ($freelance as &$item) {
         $item['image_path'] = normalizeAssetUrl((string) ($item['image_path'] ?? ''));
@@ -55,6 +63,7 @@ try {
         'skills' => $skills,
         'experiences' => $experiences,
         'works' => $works,
+        'mobileApps' => $mobileApps,
         'freelanceWorks' => $freelance,
         'clients' => $clients,
         'messages' => $messages,

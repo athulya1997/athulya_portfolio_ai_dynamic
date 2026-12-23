@@ -18,6 +18,7 @@ $tableMap = [
     'skills' => 'skills',
     'experiences' => 'experiences',
     'latest_works' => 'latest_works',
+    'mobile_apps' => 'mobile_apps',
     'freelance_works' => 'freelance_works',
     'clients' => 'clients',
     'messages' => 'contact_messages',
@@ -31,6 +32,8 @@ $table = $tableMap[$resource];
 
 try {
     $pdo = getDB();
+    ensureMobileAppsTable($pdo);
+    ensureLatestWorksSourceColumn($pdo);
 
     if ($action === 'delete') {
         if ($id <= 0) {
@@ -145,6 +148,8 @@ try {
             $category = trim((string) ($input['category'] ?? 'Web Development'));
             $description = trim((string) ($input['description'] ?? ''));
             $projectUrl = trim((string) ($input['project_url'] ?? ''));
+            $sourceCodeUrl = trim((string) ($input['source_code_url'] ?? ''));
+            $adminUrl = trim((string) ($input['admin_url'] ?? ''));
             $uploadedImg = handleFileUpload('image_file', 'works');
             $imagePath = $uploadedImg ?? trim((string) ($input['image_path'] ?? ''));
 
@@ -153,17 +158,48 @@ try {
             }
 
             if ($id > 0) {
-                $stmt = $pdo->prepare('UPDATE latest_works SET title = ?, category = ?, description = ?, image_path = ?, project_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
-                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sortOrder, $isActive, $id]);
+                $stmt = $pdo->prepare('UPDATE latest_works SET title = ?, category = ?, description = ?, image_path = ?, project_url = ?, source_code_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive, $id]);
             } else {
                 if ($sortOrder === 0) {
                     $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM latest_works')->fetchColumn();
                 }
-                $stmt = $pdo->prepare('INSERT INTO latest_works (title, category, description, image_path, project_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?)');
-                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sortOrder, $isActive]);
+                $stmt = $pdo->prepare('INSERT INTO latest_works (title, category, description, image_path, project_url, source_code_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive]);
                 $id = (int) $pdo->lastInsertId();
             }
             jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Project saved successfully.']);
+        }
+
+        case 'mobile_apps': {
+            $name = trim((string) ($input['name'] ?? ''));
+            $platform = trim((string) ($input['platform'] ?? 'Flutter'));
+            if ($platform === '') {
+                $platform = 'Flutter';
+            }
+            $description = trim((string) ($input['description'] ?? ''));
+            $sourceCodeUrl = trim((string) ($input['source_code_url'] ?? ''));
+            $liveUrl = trim((string) ($input['live_url'] ?? ''));
+            $adminUrl = trim((string) ($input['admin_url'] ?? ''));
+            $uploadedImg = handleFileUpload('image_file', 'mobile-apps');
+            $imagePath = $uploadedImg ?? trim((string) ($input['image_path'] ?? ''));
+
+            if ($name === '' || $imagePath === '') {
+                jsonResponse(['ok' => false, 'message' => 'App name and image are required.'], 422);
+            }
+
+            if ($id > 0) {
+                $stmt = $pdo->prepare('UPDATE mobile_apps SET name = ?, platform = ?, description = ?, image_path = ?, source_code_url = ?, live_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$name, $platform, $description, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive, $id]);
+            } else {
+                if ($sortOrder === 0) {
+                    $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM mobile_apps')->fetchColumn();
+                }
+                $stmt = $pdo->prepare('INSERT INTO mobile_apps (name, platform, description, image_path, source_code_url, live_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$name, $platform, $description, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive]);
+                $id = (int) $pdo->lastInsertId();
+            }
+            jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Mobile app saved successfully.']);
         }
 
         case 'freelance_works': {

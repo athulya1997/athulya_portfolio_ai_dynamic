@@ -6,6 +6,8 @@ require_once __DIR__ . '/_bootstrap.php';
 try {
     $pdo = getDB();
     ensureProfileTechColumns($pdo);
+    ensureMobileAppsTable($pdo);
+    ensureLatestWorksSourceColumn($pdo);
 
     $profile = $pdo->query('SELECT * FROM site_profile WHERE id = 1')->fetch() ?: null;
     if ($profile) {
@@ -29,6 +31,12 @@ try {
         $work['image_path'] = normalizeAssetUrl((string) ($work['image_path'] ?? ''));
     }
     unset($work);
+
+    $mobileApps = $pdo->query('SELECT * FROM mobile_apps WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
+    foreach ($mobileApps as &$app) {
+        $app['image_path'] = normalizeAssetUrl((string) ($app['image_path'] ?? ''));
+    }
+    unset($app);
 
     $freelanceCarousel = $pdo->query("SELECT * FROM freelance_works WHERE is_active = 1 AND layout_type = 'carousel' ORDER BY sort_order ASC, id ASC")->fetchAll();
     foreach ($freelanceCarousel as &$item) {
@@ -56,6 +64,7 @@ try {
         'skills' => $skills,
         'experiences' => $experiences,
         'works' => $works,
+        'mobileApps' => $mobileApps,
         'freelanceCarousel' => $freelanceCarousel,
         'freelanceShowcase' => $freelanceShowcase,
         'clients' => $clients,

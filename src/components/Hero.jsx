@@ -17,6 +17,10 @@ export default function Hero({ profile, onOpenCv }) {
       slotClass: `ft-slot-${idx % 10}`,
     })
   );
+  const heroSubRoles = String(profile.heroSubtitleRoles ?? '')
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   useEffect(() => {
     if (reducedMotion || !heroRef.current) return undefined;
@@ -71,6 +75,26 @@ export default function Hero({ profile, onOpenCv }) {
             gradientLastWord
             immediate
           />
+
+          {heroSubRoles.length > 0 && (
+            <motion.p
+              className="hero-subroles-line"
+              initial={framerReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+            >
+              {heroSubRoles.map((role, idx) => (
+                <React.Fragment key={`${role}-${idx}`}>
+                  {idx > 0 && (
+                    <span className="hero-subrole-sep" aria-hidden="true">
+                      |
+                    </span>
+                  )}
+                  <span>{role}</span>
+                </React.Fragment>
+              ))}
+            </motion.p>
+          )}
         </div>
 
         {/* Asymmetric two-column hero grid */}

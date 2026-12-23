@@ -92,6 +92,7 @@ $allowedSectionLayouts = [
     'skills' => ['default', 'grid-5col', 'grid-4col', 'grid-3col', 'rows-2col'],
     'experience' => ['default', 'zigzag', 'left-rail', 'right-rail', 'matrix-2col'],
     'works' => ['default', 'bento-12col', 'grid-3col', 'grid-2col', 'editorial-8-4', 'stack-1col'],
+    'mobileApps' => ['default', 'grid-3col', 'grid-2col', 'grid-4col', 'stack-1col'],
     'freelance' => ['default', 'grid-3col', 'grid-2col', 'grid-4col', 'showcase-first'],
     'clients' => ['default', 'grid-6col', 'grid-4col', 'grid-3col', 'grid-2col'],
     'contact' => ['default', 'split-right', 'split-left', 'centered', 'equal-2col'],

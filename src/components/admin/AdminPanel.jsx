@@ -33,6 +33,7 @@ const TABS = [
   { id: 'skills', label: 'Skills', icon: 'fa-solid fa-code' },
   { id: 'experiences', label: 'Experience', icon: 'fa-solid fa-briefcase' },
   { id: 'latest_works', label: 'Latest Works', icon: 'fa-solid fa-layer-group' },
+  { id: 'mobile_apps', label: 'Mobile Apps', icon: 'fa-solid fa-mobile-screen-button' },
   { id: 'freelance_works', label: 'Freelance', icon: 'fa-solid fa-rocket' },
   { id: 'clients', label: 'Clients', icon: 'fa-solid fa-handshake' },
   { id: 'messages', label: 'Messages', icon: 'fa-solid fa-inbox' },
@@ -58,6 +59,20 @@ const EMPTY_FORMS = {
     description: '',
     image_path: '',
     project_url: '',
+    source_code_url: '',
+    admin_url: '',
+    sort_order: '',
+    is_active: 1,
+  },
+  mobile_apps: {
+    id: '',
+    name: '',
+    platform: 'Flutter',
+    description: '',
+    image_path: '',
+    source_code_url: '',
+    live_url: '',
+    admin_url: '',
     sort_order: '',
     is_active: 1,
   },
@@ -79,6 +94,7 @@ const RESOURCE_STATE_KEY = {
   skills: 'skills',
   experiences: 'experiences',
   latest_works: 'works',
+  mobile_apps: 'mobileApps',
   freelance_works: 'freelanceWorks',
   clients: 'clients',
 };
@@ -103,7 +119,18 @@ function getAdminRowProps(tab, item) {
       title: item.title,
       meta: `${item.category} · Order: ${item.sort_order}${
         item.project_url ? ` · ${item.project_url}` : ''
+      }${item.source_code_url ? ` · ${item.source_code_url}` : ''}${
+        item.admin_url ? ` · Admin: ${item.admin_url}` : ''
       }`,
+    };
+  }
+  if (tab === 'mobile_apps') {
+    return {
+      img: item.image_path,
+      title: item.name,
+      meta: `${item.platform || 'Flutter'} · Order: ${item.sort_order}${
+        item.source_code_url ? ` · ${item.source_code_url}` : ''
+      }${item.admin_url ? ` · Admin: ${item.admin_url}` : ''}`,
     };
   }
   if (tab === 'freelance_works') {
@@ -165,6 +192,7 @@ export default function AdminPanel({
     skills: [],
     experiences: [],
     works: [],
+    mobileApps: [],
     freelanceWorks: [],
     clients: [],
     messages: [],
@@ -179,6 +207,7 @@ export default function AdminPanel({
   const [customAboutLang, setCustomAboutLang] = useState('');
   const [customHeroLang, setCustomHeroLang] = useState('');
   const [customAboutIcon, setCustomAboutIcon] = useState('');
+  const [newHeroSubRole, setNewHeroSubRole] = useState('');
   const [pwForm, setPwForm] = useState({
     current_password: '',
     new_password: '',
@@ -224,6 +253,7 @@ export default function AdminPanel({
         skills: data.skills || [],
         experiences: data.experiences || [],
         works: data.works || [],
+        mobileApps: data.mobileApps || [],
         freelanceWorks: data.freelanceWorks || [],
         clients: data.clients || [],
         messages: data.messages || [],
@@ -459,6 +489,28 @@ export default function AdminPanel({
       if (!isValidHttpUrl(crudForm.project_url)) {
         return 'Validation error: Live Preview URL must start with http:// or https://.';
       }
+      if (!isValidHttpUrl(crudForm.source_code_url)) {
+        return 'Validation error: Source Code URL must start with http:// or https://.';
+      }
+      if (!isValidHttpUrl(crudForm.admin_url)) {
+        return 'Validation error: Admin Portal URL must start with http:// or https://.';
+      }
+    } else if (activeTab === 'mobile_apps') {
+      if (!String(crudForm.name || '').trim()) {
+        return 'Validation error: Mobile App Name is required.';
+      }
+      if (!String(crudForm.image_path || '').trim() && !crudFile) {
+        return 'Validation error: Please provide an App Image Path or upload an image.';
+      }
+      if (!isValidHttpUrl(crudForm.source_code_url)) {
+        return 'Validation error: Source Code Link must start with http:// or https://.';
+      }
+      if (!isValidHttpUrl(crudForm.live_url)) {
+        return 'Validation error: Live / Demo URL must start with http:// or https://.';
+      }
+      if (!isValidHttpUrl(crudForm.admin_url)) {
+        return 'Validation error: Admin Portal URL must start with http:// or https://.';
+      }
     } else if (activeTab === 'freelance_works') {
       if (!String(crudForm.title || '').trim()) {
         return 'Validation error: Title is required.';
@@ -468,6 +520,9 @@ export default function AdminPanel({
       }
       if (!isValidHttpUrl(crudForm.project_url)) {
         return 'Validation error: Live Preview URL must start with http:// or https://.';
+      }
+      if (!isValidHttpUrl(crudForm.source_code_url)) {
+        return 'Validation error: Source Code URL must start with http:// or https://.';
       }
     } else if (activeTab === 'clients') {
       if (!String(crudForm.name || '').trim()) {
@@ -612,6 +667,21 @@ export default function AdminPanel({
         description: item.description || '',
         image_path: item.image_path || '',
         project_url: item.project_url || '',
+        source_code_url: item.source_code_url || '',
+        admin_url: item.admin_url || '',
+        sort_order: item.sort_order ?? 0,
+        is_active: Number(item.is_active ?? 1),
+      });
+    } else if (activeTab === 'mobile_apps') {
+      setCrudForm({
+        id: item.id,
+        name: item.name || '',
+        platform: item.platform || 'Flutter',
+        description: item.description || '',
+        image_path: item.image_path || '',
+        source_code_url: item.source_code_url || '',
+        live_url: item.live_url || '',
+        admin_url: item.admin_url || '',
         sort_order: item.sort_order ?? 0,
         is_active: Number(item.is_active ?? 1),
       });
@@ -742,7 +812,7 @@ export default function AdminPanel({
       sectionLayouts: { ...DEFAULT_SECTION_LAYOUTS },
     });
     setSectionResetNotice('Reset successful!');
-    notify('success', 'All 11 section layouts reset to Auto successfully.');
+    notify('success', `All ${SECTION_LAYOUT_CONFIG.length} section layouts reset to Auto successfully.`);
     window.setTimeout(() => setSectionResetNotice(''), 3500);
   };
 
@@ -786,6 +856,43 @@ export default function AdminPanel({
       about_float_icons: DEFAULT_ABOUT_FLOAT_ICONS.join(', '),
     });
     notify('success', 'Reset successful! Default languages & icons restored (click Save to publish).');
+  };
+
+  const heroSubRolesList = String(
+    profileForm.hero_subtitle_roles !== undefined && profileForm.hero_subtitle_roles !== null
+      ? profileForm.hero_subtitle_roles
+      : 'Full Stack Developer | Mobile App Devs'
+  )
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const toggleHeroSubRole = (roleLabel) => {
+    const exists = heroSubRolesList.some(
+      (item) => item.toLowerCase() === roleLabel.toLowerCase()
+    );
+    const next = exists
+      ? heroSubRolesList.filter((item) => item.toLowerCase() !== roleLabel.toLowerCase())
+      : [...heroSubRolesList, roleLabel];
+    setProfileForm({ ...profileForm, hero_subtitle_roles: next.join(' | ') });
+  };
+
+  const addHeroSubRole = () => {
+    const clean = String(newHeroSubRole || '').trim();
+    if (!clean) {
+      notify('error', 'Validation error: Please enter a role title before clicking Add Role.');
+      return;
+    }
+    if (heroSubRolesList.some((item) => item.toLowerCase() === clean.toLowerCase())) {
+      notify('error', `Validation error: "${clean}" is already added.`);
+      return;
+    }
+    setProfileForm({
+      ...profileForm,
+      hero_subtitle_roles: [...heroSubRolesList, clean].join(' | '),
+    });
+    setNewHeroSubRole('');
+    notify('success', `Added "${clean}". Click Save Profile to publish.`);
   };
 
   if (checkingAuth) {
@@ -1140,7 +1247,7 @@ export default function AdminPanel({
               <div className="admin-appearance-section">
                 <div className="studio-filter-row">
                   <h3 className="admin-subhead">
-                    5. Per-Section Layout Changing Options (All 11 Sections)
+                    5. Per-Section Layout Changing Options (All {SECTION_LAYOUT_CONFIG.length} Sections)
                   </h3>
                   <div className="admin-reset-inline-group">
                     {sectionResetNotice && (
@@ -1699,6 +1806,74 @@ export default function AdminPanel({
                     onChange={(e) => setProfileForm({ ...profileForm, hero_title: e.target.value })}
                   />
                 </label>
+                <div className="admin-field admin-span-2">
+                  <span>Hero Sub-Roles (small text below Hero Heading, separated by |)</span>
+                  <div className="admin-lang-preview-pill">
+                    <span>{heroSubRolesList.length ? heroSubRolesList.join(' | ') : '(none)'}</span>
+                  </div>
+                  <div className="admin-lang-preset-grid">
+                    {[
+                      'Full Stack Developer',
+                      'Mobile App Devs',
+                      'WordPress Developer',
+                      'Laravel Specialist',
+                      'UI/UX Designer',
+                    ].map((presetRole) => {
+                      const isSelected = heroSubRolesList.some(
+                        (item) => item.toLowerCase() === presetRole.toLowerCase()
+                      );
+                      return (
+                        <button
+                          key={presetRole}
+                          type="button"
+                          className={`admin-lang-chip-btn ${isSelected ? 'active' : ''}`}
+                          onClick={() => toggleHeroSubRole(presetRole)}
+                        >
+                          <span>{presetRole}</span>
+                          <i
+                            className={`fa-solid ${isSelected ? 'fa-check' : 'fa-plus'} admin-lang-state-icon`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="admin-lang-add-row">
+                    <input
+                      type="text"
+                      value={newHeroSubRole}
+                      onChange={(e) => setNewHeroSubRole(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          addHeroSubRole();
+                        }
+                      }}
+                      placeholder="Add custom role (e.g. Cloud Architect, React Developer)..."
+                      aria-label="Add custom Hero sub-role"
+                    />
+                    <button type="button" className="btn-glass-ghost btn-sm" onClick={addHeroSubRole}>
+                      <i className="fa-solid fa-plus" aria-hidden="true" />
+                      <span>Add Role</span>
+                    </button>
+                  </div>
+                  {heroSubRolesList.length > 0 && (
+                    <div className="admin-lang-selected-list">
+                      {heroSubRolesList.map((role) => (
+                        <span key={`subrole-${role}`} className="admin-lang-selected-pill">
+                          <span>{role}</span>
+                          <button
+                            type="button"
+                            onClick={() => toggleHeroSubRole(role)}
+                            aria-label={`Remove ${role}`}
+                          >
+                            <i className="fa-solid fa-xmark" aria-hidden="true" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 <label className="admin-field">
                   <span>Hero Name</span>
                   <input
@@ -2026,6 +2201,112 @@ export default function AdminPanel({
                           }
                         />
                       </label>
+                      <label className="admin-field">
+                        <span>Source Code URL (opens in new tab)</span>
+                        <input
+                          type="url"
+                          placeholder="https://github.com/..."
+                          value={crudForm.source_code_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, source_code_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Admin Portal URL (if project has admin side)</span>
+                        <input
+                          type="url"
+                          placeholder="https://example.com/admin"
+                          value={crudForm.admin_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, admin_url: e.target.value })
+                          }
+                        />
+                      </label>
+                    </>
+                  )}
+
+                  {activeTab === 'mobile_apps' && (
+                    <>
+                      <label className="admin-field">
+                        <span>App Name *</span>
+                        <input
+                          required
+                          placeholder="e.g. ShopEase Flutter App"
+                          value={crudForm.name}
+                          onChange={(e) => setCrudForm({ ...crudForm, name: e.target.value })}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Platform / Stack</span>
+                        <input
+                          placeholder="e.g. Flutter · Android & iOS"
+                          value={crudForm.platform}
+                          onChange={(e) => setCrudForm({ ...crudForm, platform: e.target.value })}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>App Image Path (or upload below)</span>
+                        <input
+                          value={crudForm.image_path}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, image_path: e.target.value })
+                          }
+                          placeholder="/assets/images/..."
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Upload App Image</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => setCrudFile(e.target.files?.[0] || null)}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Source Code Link (GitHub / Repo)</span>
+                        <input
+                          type="url"
+                          placeholder="https://github.com/username/mobile-app"
+                          value={crudForm.source_code_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, source_code_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Live / Demo / APK URL (optional)</span>
+                        <input
+                          type="url"
+                          placeholder="https://play.google.com/..."
+                          value={crudForm.live_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, live_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Admin Portal URL (if app has admin side)</span>
+                        <input
+                          type="url"
+                          placeholder="https://example.com/admin"
+                          value={crudForm.admin_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, admin_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field admin-span-2">
+                        <span>Short Description (optional)</span>
+                        <textarea
+                          rows={2}
+                          placeholder="Brief summary of app features & tech stack..."
+                          value={crudForm.description}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, description: e.target.value })
+                          }
+                        />
+                      </label>
                     </>
                   )}
 
@@ -2095,6 +2376,112 @@ export default function AdminPanel({
                           value={crudForm.project_url}
                           onChange={(e) =>
                             setCrudForm({ ...crudForm, project_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Source Code URL (opens in new tab)</span>
+                        <input
+                          type="url"
+                          placeholder="https://github.com/..."
+                          value={crudForm.source_code_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, source_code_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Admin Portal URL (if project has admin side)</span>
+                        <input
+                          type="url"
+                          placeholder="https://example.com/admin"
+                          value={crudForm.admin_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, admin_url: e.target.value })
+                          }
+                        />
+                      </label>
+                    </>
+                  )}
+
+                  {activeTab === 'mobile_apps' && (
+                    <>
+                      <label className="admin-field">
+                        <span>App Name *</span>
+                        <input
+                          required
+                          placeholder="e.g. ShopEase Flutter App"
+                          value={crudForm.name}
+                          onChange={(e) => setCrudForm({ ...crudForm, name: e.target.value })}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Platform / Stack</span>
+                        <input
+                          placeholder="e.g. Flutter · Android & iOS"
+                          value={crudForm.platform}
+                          onChange={(e) => setCrudForm({ ...crudForm, platform: e.target.value })}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>App Image Path (or upload below)</span>
+                        <input
+                          value={crudForm.image_path}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, image_path: e.target.value })
+                          }
+                          placeholder="/assets/images/..."
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Upload App Image</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => setCrudFile(e.target.files?.[0] || null)}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Source Code Link (GitHub / Repo)</span>
+                        <input
+                          type="url"
+                          placeholder="https://github.com/username/mobile-app"
+                          value={crudForm.source_code_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, source_code_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Live / Demo / APK URL (optional)</span>
+                        <input
+                          type="url"
+                          placeholder="https://play.google.com/..."
+                          value={crudForm.live_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, live_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Admin Portal URL (if app has admin side)</span>
+                        <input
+                          type="url"
+                          placeholder="https://example.com/admin"
+                          value={crudForm.admin_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, admin_url: e.target.value })
+                          }
+                        />
+                      </label>
+                      <label className="admin-field admin-span-2">
+                        <span>Short Description (optional)</span>
+                        <textarea
+                          rows={2}
+                          placeholder="Brief summary of app features & tech stack..."
+                          value={crudForm.description}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, description: e.target.value })
                           }
                         />
                       </label>

@@ -12,6 +12,8 @@ function normalizeExternalUrl(raw) {
 export function LightboxModal({ work, onClose }) {
   const prefersReducedMotion = useReducedMotion();
   const previewUrl = work ? normalizeExternalUrl(work.url) : '';
+  const sourceCodeUrl = work ? normalizeExternalUrl(work.sourceCodeUrl) : '';
+  const adminUrl = work ? normalizeExternalUrl(work.adminUrl) : '';
 
   useEffect(() => {
     if (!work) return undefined;
@@ -55,18 +57,42 @@ export function LightboxModal({ work, onClose }) {
             />
             <div className="lightbox-footer">
               <h3>{work.title}</h3>
-              {previewUrl ? (
-                <a
-                  href={previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lightbox-badge lightbox-badge-link"
-                >
-                  <span>Preview</span>
-                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="lightbox-badge">Preview</span>
+              {(previewUrl || sourceCodeUrl || adminUrl) && (
+                <div className="lightbox-actions">
+                  {sourceCodeUrl && (
+                    <a
+                      href={sourceCodeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lightbox-badge lightbox-badge-link lightbox-badge-source"
+                    >
+                      <i className="fa-brands fa-github" aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+                  {adminUrl && (
+                    <a
+                      href={adminUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lightbox-badge lightbox-badge-link lightbox-badge-admin"
+                    >
+                      <i className="fa-solid fa-user-shield" aria-hidden="true" />
+                      <span>Admin Portal</span>
+                    </a>
+                  )}
+                  {previewUrl && (
+                    <a
+                      href={previewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lightbox-badge lightbox-badge-link"
+                    >
+                      <span>Preview</span>
+                      <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </motion.div>

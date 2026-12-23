@@ -5,6 +5,7 @@ export const portfolioData = {
     footerLogo: '/assets/images/logo-footer.png',
     mobileMenuLogo: '/assets/images/logo-header.png',
     heroTitle: 'Web Developer',
+    heroSubtitleRoles: 'Full Stack Developer | Mobile App Devs',
     heroName: 'ATHULYA T',
     heroBio:
       'I am a Web Developer who designs, develops, and maintains responsive, user-friendly websites and web applications.',
@@ -52,6 +53,7 @@ export const portfolioData = {
     { href: '#about', label: 'About Me' },
     { href: '#experience', label: 'Experience' },
     { href: '#projects', label: 'Projects' },
+    { href: '#mobile-apps', label: 'Mobile Apps' },
     { href: '#freelance', label: 'Freelance Work' },
     { href: '#clients', label: 'Clients' },
     { href: '#contact', label: 'Contact Us' },
@@ -116,6 +118,36 @@ export const portfolioData = {
     { id: 19, title: 'Bluefox Systems', image: '/assets/images/works/bluefox-systems.jpg', projectUrl: 'https://bluefoxsystems.net/' },
     { id: 20, title: 'Idezign Furniture', image: '/assets/images/works/idezign-furniture.jpg', projectUrl: 'https://idezignfurniture.com/' },
     { id: 21, title: 'Galaxy Hypermarket', image: '/assets/images/works/galaxy-hypermarket.jpg', projectUrl: 'https://galaxyhypermarket.com/' },
+  ],
+
+  mobileApps: [
+    {
+      id: 1,
+      name: 'Family Expense Track App',
+      platform: 'Mobile App',
+      description: 'Track shared household budgets, category-wise expenses, and monthly family spending in real time.',
+      image: '/assets/images/mobile-apps/family-expense-track.jpg',
+      sourceCodeUrl: 'https://github.com/athulya1997/familyExpenseTrackApp',
+      liveUrl: '',
+    },
+    {
+      id: 2,
+      name: 'CraveBite App',
+      platform: 'Mobile App',
+      description: 'Food ordering and restaurant delivery mobile app featuring curated dishes, smart search, and live order tracking.',
+      image: '/assets/images/mobile-apps/cravebite-app.jpg',
+      sourceCodeUrl: 'https://github.com/athulya1997/cravebiteApp',
+      liveUrl: '',
+    },
+    {
+      id: 3,
+      name: 'EdTech App',
+      platform: 'Mobile App',
+      description: 'Interactive mobile learning platform with video lessons, quiz progress tracking, and personalized study analytics.',
+      image: '/assets/images/mobile-apps/edtech-app.jpg',
+      sourceCodeUrl: 'https://github.com/athulya1997/edtechApp',
+      liveUrl: '',
+    },
   ],
 
   freelanceCarousel: [

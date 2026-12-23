@@ -1084,6 +1084,7 @@
 }
 
 :root[data-layout="centered-spotlight"] .hero-eyebrow-row,
+:root[data-layout="centered-spotlight"] .hero-subroles-line,
 :root[data-layout="centered-spotlight"] .hero-identity-row,
 :root[data-layout="centered-spotlight"] .hero-actions-row,
 :root[data-layout="centered-spotlight"] .hero-social-strip {
@@ -1469,6 +1470,7 @@
 }
 
 :root[data-layout-hero="centered"] .hero-eyebrow-row,
+:root[data-layout-hero="centered"] .hero-subroles-line,
 :root[data-layout-hero="centered"] .hero-identity-row,
 :root[data-layout-hero="centered"] .hero-actions-row,
 :root[data-layout-hero="centered"] .hero-social-strip {
@@ -1849,4 +1851,24 @@
 
 :root[data-layout-footer="compact"] .footer-logo img {
   height: 68px;
+}
+
+/* 12. Mobile App Development Per-Section Layouts */
+@media (min-width: 961px) {
+  :root[data-layout-mobileApps="grid-3col"] .mobile-apps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-layout-mobileApps="grid-2col"] .mobile-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-layout-mobileApps="grid-4col"] .mobile-apps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  :root[data-layout-mobileApps="stack-1col"] .mobile-apps-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -300,7 +300,7 @@ export default function ThemeCustomizer({
                   </div>
 
                   <div className="studio-filter-row">
-                    <p className="studio-section-hint">Per-section layout overrides (11 sections)</p>
+                    <p className="studio-section-hint">Per-section layout overrides ({SECTION_LAYOUT_CONFIG.length} sections)</p>
                     <button
                       type="button"
                       className="studio-filter-pill"

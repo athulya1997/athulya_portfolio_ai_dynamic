@@ -241,7 +241,108 @@ function ensureProfileTechColumns(PDO $pdo): void
             $pdo->exec("ALTER TABLE site_profile ADD COLUMN about_float_icons TEXT NULL");
             $pdo->exec("UPDATE site_profile SET about_float_icons = 'Code, PHP, Server' WHERE id = 1 AND (about_float_icons IS NULL OR about_float_icons = '')");
         }
+        $col4 = $pdo->query("SHOW COLUMNS FROM site_profile LIKE 'hero_subtitle_roles'")->fetch();
+        if (!$col4) {
+            $pdo->exec("ALTER TABLE site_profile ADD COLUMN hero_subtitle_roles TEXT NULL");
+            $pdo->exec("UPDATE site_profile SET hero_subtitle_roles = 'Full Stack Developer | Mobile App Devs' WHERE id = 1 AND (hero_subtitle_roles IS NULL OR hero_subtitle_roles = '')");
+        }
     } catch (Throwable $e) {
         // ignore if schema check is restricted
+    }
+}
+
+function ensureMobileAppsTable(PDO $pdo): void
+{
+    $tableExists = false;
+    try {
+        $tableExists = (bool) $pdo->query("SHOW TABLES LIKE 'mobile_apps'")->fetchColumn();
+    } catch (Throwable $e) {
+        $tableExists = false;
+    }
+
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS mobile_apps (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(160) NOT NULL,
+            platform VARCHAR(80) NOT NULL DEFAULT 'Flutter',
+            description TEXT NULL,
+            image_path VARCHAR(255) NOT NULL,
+            source_code_url VARCHAR(255) NOT NULL DEFAULT '',
+            live_url VARCHAR(255) NOT NULL DEFAULT '',
+            admin_url VARCHAR(500) NOT NULL DEFAULT '',
+            sort_order INT NOT NULL DEFAULT 0,
+            is_active TINYINT(1) NOT NULL DEFAULT 1,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+    );
+
+    if (!$tableExists) {
+        try {
+            $seedStmt = $pdo->prepare(
+                'INSERT INTO mobile_apps (name, platform, description, image_path, source_code_url, live_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)'
+            );
+            $defaults = [
+                [
+                    'Family Expense Track App',
+                    'Mobile App',
+                    'Track shared household budgets, category-wise expenses, and monthly family spending in real time.',
+                    '/assets/images/mobile-apps/family-expense-track.jpg',
+                    'https://github.com/athulya1997/familyExpenseTrackApp',
+                    '',
+                    '',
+                    1,
+                ],
+                [
+                    'CraveBite App',
+                    'Mobile App',
+                    'Food ordering and restaurant delivery mobile app featuring curated dishes, smart search, and live order tracking.',
+                    '/assets/images/mobile-apps/cravebite-app.jpg',
+                    'https://github.com/athulya1997/cravebiteApp',
+                    '',
+                    '',
+                    2,
+                ],
+                [
+                    'EdTech App',
+                    'Mobile App',
+                    'Interactive mobile learning platform with video lessons, quiz progress tracking, and personalized study analytics.',
+                    '/assets/images/mobile-apps/edtech-app.jpg',
+                    'https://github.com/athulya1997/edtechApp',
+                    '',
+                    '',
+                    3,
+                ],
+            ];
+            foreach ($defaults as $row) {
+                $seedStmt->execute($row);
+            }
+        } catch (Throwable $e) {
+            // ignore if initial seed fails
+        }
+    }
+
+    try {
+        $adminCol = $pdo->query("SHOW COLUMNS FROM mobile_apps LIKE 'admin_url'")->fetch();
+        if (!$adminCol) {
+            $pdo->exec("ALTER TABLE mobile_apps ADD COLUMN admin_url VARCHAR(500) NOT NULL DEFAULT '' AFTER live_url");
+        }
+    } catch (Throwable $e) {
+        // ignore if schema alteration is restricted
+    }
+}
+
+function ensureLatestWorksSourceColumn(PDO $pdo): void
+{
+    try {
+        $col = $pdo->query("SHOW COLUMNS FROM latest_works LIKE 'source_code_url'")->fetch();
+        if (!$col) {
+            $pdo->exec("ALTER TABLE latest_works ADD COLUMN source_code_url VARCHAR(500) NOT NULL DEFAULT '' AFTER project_url");
+        }
+        $adminCol = $pdo->query("SHOW COLUMNS FROM latest_works LIKE 'admin_url'")->fetch();
+        if (!$adminCol) {
+            $pdo->exec("ALTER TABLE latest_works ADD COLUMN admin_url VARCHAR(500) NOT NULL DEFAULT '' AFTER source_code_url");
+        }
+    } catch (Throwable $e) {
+        // ignore if schema alteration is restricted
     }
 }
