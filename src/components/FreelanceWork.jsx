@@ -43,6 +43,7 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
                 onSelectWork({
                   img: item.image,
                   title: item.title,
+                  url: item.projectUrl,
                   darkBgWhite: Boolean(item.darkBgWhite),
                 })
               }
@@ -81,6 +82,7 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
                   onSelectWork({
                     img: sc.image,
                     title: sc.title,
+                    url: sc.projectUrl,
                   })
                 }
                 onKeyDown={(e) => {
@@ -89,6 +91,7 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
                     onSelectWork({
                       img: sc.image,
                       title: sc.title,
+                      url: sc.projectUrl,
                     });
                   }
                 }}

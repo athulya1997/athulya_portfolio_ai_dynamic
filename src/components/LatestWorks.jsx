@@ -79,6 +79,7 @@ export default function LatestWorks({ works, onSelectWork }) {
                   onSelectWork({
                     img: work.image,
                     title: work.title,
+                    url: work.projectUrl,
                   })
                 }
                 onKeyDown={(e) => {
@@ -87,6 +88,7 @@ export default function LatestWorks({ works, onSelectWork }) {
                     onSelectWork({
                       img: work.image,
                       title: work.title,
+                      url: work.projectUrl,
                     });
                   }
                 }}

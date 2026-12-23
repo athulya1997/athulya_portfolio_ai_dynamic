@@ -1,8 +1,17 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
+function normalizeExternalUrl(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return '';
+  if (/^https?:\/\//i.test(val)) return val;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) return `https://${val}`;
+  return '';
+}
+
 export function LightboxModal({ work, onClose }) {
   const prefersReducedMotion = useReducedMotion();
+  const previewUrl = work ? normalizeExternalUrl(work.url) : '';
 
   useEffect(() => {
     if (!work) return undefined;
@@ -46,7 +55,19 @@ export function LightboxModal({ work, onClose }) {
             />
             <div className="lightbox-footer">
               <h3>{work.title}</h3>
-              <span className="lightbox-badge">Preview</span>
+              {previewUrl ? (
+                <a
+                  href={previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lightbox-badge lightbox-badge-link"
+                >
+                  <span>Preview</span>
+                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="lightbox-badge">Preview</span>
+              )}
             </div>
           </motion.div>
         </motion.div>

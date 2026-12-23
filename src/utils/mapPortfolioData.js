@@ -129,6 +129,7 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           title: f.title,
           subtitle: f.subtitle || '',
           image: f.image_path,
+          projectUrl: f.project_url || '',
           darkBgWhite: Boolean(Number(f.dark_bg_white)),
         }))
       : fallback.freelanceCarousel,
@@ -138,6 +139,7 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           title: f.title,
           subtitle: f.subtitle || '',
           image: f.image_path,
+          projectUrl: f.project_url || '',
         }))
       : fallback.freelanceShowcase,
     clients: Array.isArray(json.clients)

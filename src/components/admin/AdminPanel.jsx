@@ -101,7 +101,9 @@ function getAdminRowProps(tab, item) {
     return {
       img: item.image_path,
       title: item.title,
-      meta: `${item.category} · Order: ${item.sort_order}`,
+      meta: `${item.category} · Order: ${item.sort_order}${
+        item.project_url ? ` · ${item.project_url}` : ''
+      }`,
     };
   }
   if (tab === 'freelance_works') {
@@ -110,7 +112,7 @@ function getAdminRowProps(tab, item) {
       title: item.title,
       meta: `${item.layout_type} · Order: ${item.sort_order}${
         Number(item.dark_bg_white) ? ' · White Bg' : ''
-      }`,
+      }${item.project_url ? ` · ${item.project_url}` : ''}`,
     };
   }
   return {
@@ -1799,8 +1801,10 @@ export default function AdminPanel({
                         />
                       </label>
                       <label className="admin-field">
-                        <span>Live Project URL</span>
+                        <span>Live Preview URL (opens in new tab)</span>
                         <input
+                          type="url"
+                          placeholder="https://example.com/"
                           value={crudForm.project_url}
                           onChange={(e) =>
                             setCrudForm({ ...crudForm, project_url: e.target.value })
@@ -1866,6 +1870,17 @@ export default function AdminPanel({
                           type="file"
                           accept="image/*"
                           onChange={(e) => setCrudFile(e.target.files?.[0] || null)}
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Live Preview URL (opens in new tab)</span>
+                        <input
+                          type="url"
+                          placeholder="https://example.com/"
+                          value={crudForm.project_url}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, project_url: e.target.value })
+                          }
                         />
                       </label>
                     </>
