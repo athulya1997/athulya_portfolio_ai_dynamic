@@ -104,6 +104,39 @@ export function getTechMeta(label) {
   }
   if (normalized.includes('node')) return { label, icon: 'fa-brands fa-node-js', color: '#22C55E' };
   if (normalized.includes('vue')) return { label, icon: 'fa-brands fa-vuejs', color: '#10B981' };
+  if (normalized.includes('html')) return { label, icon: 'fa-brands fa-html5', color: '#F97316' };
+  if (normalized.includes('css') && !normalized.includes('tailwind')) {
+    return { label, icon: 'fa-brands fa-css3-alt', color: '#38BDF8' };
+  }
+  if (normalized.includes('tailwind')) return { label, icon: 'fa-solid fa-wind', color: '#38BDF8' };
+  if (normalized.includes('bootstrap')) return { label, icon: 'fa-brands fa-bootstrap', color: '#8B5CF6' };
+  if (normalized.includes('redux')) return { label, icon: 'fa-solid fa-atom', color: '#A855F7' };
+  if (normalized.includes('responsive')) return { label, icon: 'fa-solid fa-mobile-screen-button', color: '#38BDF8' };
+  if (normalized.includes('express')) return { label, icon: 'fa-solid fa-route', color: '#94A3B8' };
+  if (normalized.includes('rest') || normalized.includes('api')) {
+    return { label, icon: 'fa-solid fa-plug', color: '#38BDF8' };
+  }
+  if (normalized.includes('jwt') || normalized.includes('oauth') || normalized.includes('auth')) {
+    return { label, icon: 'fa-solid fa-shield-halved', color: '#10B981' };
+  }
+  if (normalized.includes('stripe')) return { label, icon: 'fa-brands fa-stripe-s', color: '#635BFF' };
+  if (normalized.includes('razorpay')) return { label, icon: 'fa-solid fa-credit-card', color: '#38BDF8' };
+  if (normalized.includes('firebase') || normalized.includes('firestore')) {
+    return { label, icon: 'fa-solid fa-fire', color: '#F59E0B' };
+  }
+  if (normalized.includes('aws')) return { label, icon: 'fa-brands fa-aws', color: '#F59E0B' };
+  if (normalized.includes('vercel') || normalized.includes('render')) {
+    return { label, icon: 'fa-solid fa-triangle-exclamation', color: '#E2E8F0' };
+  }
+  if (normalized.includes('figma')) return { label, icon: 'fa-brands fa-figma', color: '#F472B6' };
+  if (normalized.includes('npm')) return { label, icon: 'fa-brands fa-npm', color: '#EF4444' };
+  if (normalized.includes('postman')) return { label, icon: 'fa-solid fa-paper-plane', color: '#F97316' };
+  if (normalized.includes('cloudinary')) return { label, icon: 'fa-solid fa-cloud-arrow-up', color: '#38BDF8' };
+  if (normalized.includes('mvc') || normalized.includes('architecture') || normalized.includes('repository') || normalized.includes('oop')) {
+    return { label, icon: 'fa-solid fa-cubes', color: '#A78BFA' };
+  }
+  if (normalized.includes('crud')) return { label, icon: 'fa-solid fa-arrows-rotate', color: '#22D3EE' };
+  if (normalized.includes('leetcode')) return { label, icon: 'fa-solid fa-code-branch', color: '#F59E0B' };
   if (normalized.includes('sql') || normalized.includes('mongo') || normalized.includes('db')) {
     return { label, icon: 'fa-solid fa-database', color: '#00D4FF' };
   }

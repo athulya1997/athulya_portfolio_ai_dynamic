@@ -90,6 +90,7 @@ $allowedSectionLayouts = [
     'intro' => ['default', 'bento-3col', 'reversed-3col', 'split-2col', 'stacked-1col'],
     'about' => ['default', 'split-right', 'split-left', 'centered-stack', 'compact-2col'],
     'skills' => ['default', 'grid-5col', 'grid-4col', 'grid-3col', 'rows-2col'],
+    'technicalArsenal' => ['default', 'grid-3col', 'grid-2col', 'grid-4col', 'stack-1col'],
     'experience' => ['default', 'zigzag', 'left-rail', 'right-rail', 'matrix-2col'],
     'works' => ['default', 'bento-12col', 'grid-3col', 'grid-2col', 'editorial-8-4', 'stack-1col'],
     'mobileApps' => ['default', 'grid-3col', 'grid-2col', 'grid-4col', 'stack-1col'],

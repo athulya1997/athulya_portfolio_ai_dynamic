@@ -16,6 +16,7 @@ $id = isset($input['id']) && $input['id'] !== '' ? (int) $input['id'] : 0;
 
 $tableMap = [
     'skills' => 'skills',
+    'technical_arsenal' => 'technical_arsenal',
     'experiences' => 'experiences',
     'latest_works' => 'latest_works',
     'mobile_apps' => 'mobile_apps',
@@ -34,6 +35,8 @@ try {
     $pdo = getDB();
     ensureMobileAppsTable($pdo);
     ensureLatestWorksSourceColumn($pdo);
+    ensureTechnicalArsenalTable($pdo);
+    ensureProjectDetailsColumns($pdo);
 
     if ($action === 'delete') {
         if ($id <= 0) {
@@ -118,6 +121,32 @@ try {
             jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Skill saved successfully.']);
         }
 
+        case 'technical_arsenal': {
+            $title = trim((string) ($input['title'] ?? ''));
+            $icon = trim((string) ($input['icon'] ?? 'fa-solid fa-layer-group'));
+            if ($icon === '') {
+                $icon = 'fa-solid fa-layer-group';
+            }
+            $items = trim((string) ($input['items'] ?? ''));
+
+            if ($title === '' || $items === '') {
+                jsonResponse(['ok' => false, 'message' => 'Category box title and technologies list are required.'], 422);
+            }
+
+            if ($id > 0) {
+                $stmt = $pdo->prepare('UPDATE technical_arsenal SET title = ?, icon = ?, items = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$title, $icon, $items, $sortOrder, $isActive, $id]);
+            } else {
+                if ($sortOrder === 0) {
+                    $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM technical_arsenal')->fetchColumn();
+                }
+                $stmt = $pdo->prepare('INSERT INTO technical_arsenal (title, icon, items, sort_order, is_active) VALUES (?, ?, ?, ?, ?)');
+                $stmt->execute([$title, $icon, $items, $sortOrder, $isActive]);
+                $id = (int) $pdo->lastInsertId();
+            }
+            jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Technical Arsenal box saved successfully.']);
+        }
+
         case 'experiences': {
             $kind = ($input['kind'] ?? 'work') === 'education' ? 'education' : 'work';
             $period = trim((string) ($input['period'] ?? ''));
@@ -147,6 +176,8 @@ try {
             $title = trim((string) ($input['title'] ?? ''));
             $category = trim((string) ($input['category'] ?? 'Web Development'));
             $description = trim((string) ($input['description'] ?? ''));
+            $highlights = trim((string) ($input['highlights'] ?? ''));
+            $techStack = trim((string) ($input['tech_stack'] ?? ''));
             $projectUrl = trim((string) ($input['project_url'] ?? ''));
             $sourceCodeUrl = trim((string) ($input['source_code_url'] ?? ''));
             $adminUrl = trim((string) ($input['admin_url'] ?? ''));
@@ -158,14 +189,14 @@ try {
             }
 
             if ($id > 0) {
-                $stmt = $pdo->prepare('UPDATE latest_works SET title = ?, category = ?, description = ?, image_path = ?, project_url = ?, source_code_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
-                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive, $id]);
+                $stmt = $pdo->prepare('UPDATE latest_works SET title = ?, category = ?, description = ?, highlights = ?, tech_stack = ?, image_path = ?, project_url = ?, source_code_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$title, $category, $description, $highlights, $techStack, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive, $id]);
             } else {
                 if ($sortOrder === 0) {
                     $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM latest_works')->fetchColumn();
                 }
-                $stmt = $pdo->prepare('INSERT INTO latest_works (title, category, description, image_path, project_url, source_code_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-                $stmt->execute([$title, $category, $description, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive]);
+                $stmt = $pdo->prepare('INSERT INTO latest_works (title, category, description, highlights, tech_stack, image_path, project_url, source_code_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$title, $category, $description, $highlights, $techStack, $imagePath, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive]);
                 $id = (int) $pdo->lastInsertId();
             }
             jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Project saved successfully.']);
@@ -178,6 +209,8 @@ try {
                 $platform = 'Flutter';
             }
             $description = trim((string) ($input['description'] ?? ''));
+            $highlights = trim((string) ($input['highlights'] ?? ''));
+            $techStack = trim((string) ($input['tech_stack'] ?? ''));
             $sourceCodeUrl = trim((string) ($input['source_code_url'] ?? ''));
             $liveUrl = trim((string) ($input['live_url'] ?? ''));
             $adminUrl = trim((string) ($input['admin_url'] ?? ''));
@@ -189,14 +222,14 @@ try {
             }
 
             if ($id > 0) {
-                $stmt = $pdo->prepare('UPDATE mobile_apps SET name = ?, platform = ?, description = ?, image_path = ?, source_code_url = ?, live_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
-                $stmt->execute([$name, $platform, $description, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive, $id]);
+                $stmt = $pdo->prepare('UPDATE mobile_apps SET name = ?, platform = ?, description = ?, highlights = ?, tech_stack = ?, image_path = ?, source_code_url = ?, live_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$name, $platform, $description, $highlights, $techStack, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive, $id]);
             } else {
                 if ($sortOrder === 0) {
                     $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM mobile_apps')->fetchColumn();
                 }
-                $stmt = $pdo->prepare('INSERT INTO mobile_apps (name, platform, description, image_path, source_code_url, live_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-                $stmt->execute([$name, $platform, $description, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive]);
+                $stmt = $pdo->prepare('INSERT INTO mobile_apps (name, platform, description, highlights, tech_stack, image_path, source_code_url, live_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$name, $platform, $description, $highlights, $techStack, $imagePath, $sourceCodeUrl, $liveUrl, $adminUrl, $sortOrder, $isActive]);
                 $id = (int) $pdo->lastInsertId();
             }
             jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Mobile app saved successfully.']);
@@ -205,9 +238,14 @@ try {
         case 'freelance_works': {
             $title = trim((string) ($input['title'] ?? ''));
             $subtitle = trim((string) ($input['subtitle'] ?? ''));
+            $description = trim((string) ($input['description'] ?? ''));
+            $highlights = trim((string) ($input['highlights'] ?? ''));
+            $techStack = trim((string) ($input['tech_stack'] ?? ''));
             $layoutType = ($input['layout_type'] ?? 'carousel') === 'showcase' ? 'showcase' : 'carousel';
             $darkBgWhite = !empty($input['dark_bg_white']) ? 1 : 0;
             $projectUrl = trim((string) ($input['project_url'] ?? ''));
+            $sourceCodeUrl = trim((string) ($input['source_code_url'] ?? ''));
+            $adminUrl = trim((string) ($input['admin_url'] ?? ''));
             $uploadedImg = handleFileUpload('image_file', 'freelance');
             $imagePath = $uploadedImg ?? trim((string) ($input['image_path'] ?? ''));
 
@@ -216,14 +254,14 @@ try {
             }
 
             if ($id > 0) {
-                $stmt = $pdo->prepare('UPDATE freelance_works SET title = ?, subtitle = ?, image_path = ?, layout_type = ?, dark_bg_white = ?, project_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
-                $stmt->execute([$title, $subtitle, $imagePath, $layoutType, $darkBgWhite, $projectUrl, $sortOrder, $isActive, $id]);
+                $stmt = $pdo->prepare('UPDATE freelance_works SET title = ?, subtitle = ?, description = ?, highlights = ?, tech_stack = ?, image_path = ?, layout_type = ?, dark_bg_white = ?, project_url = ?, source_code_url = ?, admin_url = ?, sort_order = ?, is_active = ? WHERE id = ?');
+                $stmt->execute([$title, $subtitle, $description, $highlights, $techStack, $imagePath, $layoutType, $darkBgWhite, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive, $id]);
             } else {
                 if ($sortOrder === 0) {
                     $sortOrder = (int) $pdo->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM freelance_works')->fetchColumn();
                 }
-                $stmt = $pdo->prepare('INSERT INTO freelance_works (title, subtitle, image_path, layout_type, dark_bg_white, project_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-                $stmt->execute([$title, $subtitle, $imagePath, $layoutType, $darkBgWhite, $projectUrl, $sortOrder, $isActive]);
+                $stmt = $pdo->prepare('INSERT INTO freelance_works (title, subtitle, description, highlights, tech_stack, image_path, layout_type, dark_bg_white, project_url, source_code_url, admin_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $stmt->execute([$title, $subtitle, $description, $highlights, $techStack, $imagePath, $layoutType, $darkBgWhite, $projectUrl, $sourceCodeUrl, $adminUrl, $sortOrder, $isActive]);
                 $id = (int) $pdo->lastInsertId();
             }
             jsonResponse(['ok' => true, 'id' => $id, 'message' => 'Freelance item saved successfully.']);

@@ -1,3 +1,5 @@
+import { DEFAULT_SECTION_HEADINGS } from './sectionHeadings';
+
 export const portfolioData = {
   profile: {
     siteTitle: 'Home — Athulya T',
@@ -43,6 +45,7 @@ export const portfolioData = {
     footerCopyright: '© 2026 Athulya T. All rights reserved.',
     cvUrl: '/assets/cv/Athulya-T-CV.pdf',
     cvFileName: 'Athulya-T-CV.pdf',
+    sectionHeadings: { ...DEFAULT_SECTION_HEADINGS },
     aboutStackTags: ['Core PHP', 'WordPress', 'React', 'Laravel'],
     heroTechChips: ['React', 'Laravel', 'WordPress', 'Django', 'JS'],
     aboutFloatIcons: ['Code', 'PHP', 'Server'],
@@ -86,6 +89,73 @@ export const portfolioData = {
     { id: 8, name: 'Shopify', percentage: 85, icon: '/assets/images/skills/shopify.svg' },
     { id: 9, name: 'Git', percentage: 88, icon: '/assets/images/skills/git.svg' },
     { id: 10, name: 'A2 Hosting', percentage: 90, icon: '/assets/images/skills/a2hosting.svg' },
+  ],
+
+  technicalArsenal: [
+    {
+      id: 1,
+      title: 'Frontend',
+      icon: 'fa-solid fa-layer-group',
+      items: [
+        'HTML5',
+        'CSS3',
+        'React.js',
+        'Redux',
+        'Tailwind CSS',
+        'Bootstrap',
+        'Responsive Design',
+        'JavaScript',
+        'TypeScript',
+      ],
+    },
+    {
+      id: 2,
+      title: 'Backend',
+      icon: 'fa-solid fa-server',
+      items: [
+        'Node.js',
+        'Express.js',
+        'RESTful APIs',
+        'JWT Authentication',
+        'OAuth 2.0',
+        'Razorpay',
+        'Stripe',
+      ],
+    },
+    {
+      id: 3,
+      title: 'Databases',
+      icon: 'fa-solid fa-database',
+      items: ['MongoDB', 'PostgreSQL', 'Firebase', 'Firestore'],
+    },
+    {
+      id: 4,
+      title: 'Cloud & Deployment',
+      icon: 'fa-solid fa-cloud',
+      items: ['Vercel', 'AWS'],
+    },
+    {
+      id: 5,
+      title: 'Tools & Platforms',
+      icon: 'fa-solid fa-wrench',
+      items: ['Git', 'GitHub', 'Postman', 'Figma', 'npm', 'Cloudinary'],
+    },
+    {
+      id: 6,
+      title: 'Architecture & Concepts',
+      icon: 'fa-solid fa-microchip',
+      items: [
+        'MVC Architecture',
+        'Repository Pattern',
+        'Clean Architecture',
+        'OOP',
+        'Authentication',
+        'Authorization',
+        'CRUD Operations',
+        'API Integration',
+        'LeetCode (100+)',
+      ],
+    },
   ],
 
   experiences: [

@@ -7,6 +7,7 @@ export const DEFAULT_SECTION_LAYOUTS = {
   intro: 'default',
   about: 'default',
   skills: 'default',
+  technicalArsenal: 'default',
   experience: 'default',
   works: 'default',
   mobileApps: 'default',
@@ -738,6 +739,18 @@ export const SECTION_LAYOUT_CONFIG = [
       { id: 'grid-4col', label: '4-Column' },
       { id: 'grid-3col', label: '3-Column' },
       { id: 'rows-2col', label: '2-Col Rows' },
+    ],
+  },
+  {
+    key: 'technicalArsenal',
+    label: 'Technical Arsenal',
+    icon: 'fa-solid fa-boxes-stacked',
+    options: [
+      { id: 'default', label: 'Auto' },
+      { id: 'grid-3col', label: '3-Column' },
+      { id: 'grid-2col', label: '2-Column' },
+      { id: 'grid-4col', label: '4-Column' },
+      { id: 'stack-1col', label: '1-Col Stack' },
     ],
   },
   {

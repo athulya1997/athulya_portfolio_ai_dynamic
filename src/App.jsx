@@ -20,6 +20,7 @@ import Hero from './components/Hero';
 import IntroStrip from './components/IntroStrip';
 import About from './components/About';
 import Skills from './components/Skills';
+import TechnicalArsenal from './components/TechnicalArsenal';
 import Experience from './components/Experience';
 import LatestWorks from './components/LatestWorks';
 import MobileApps from './components/MobileApps';
@@ -102,6 +103,7 @@ export default function App() {
     footerLinks,
     serviceTags,
     skills,
+    technicalArsenal,
     experiences,
     works,
     mobileApps,
@@ -198,16 +200,18 @@ export default function App() {
           <Hero profile={profile} onOpenCv={() => setCvOpen(true)} />
           <IntroStrip profile={profile} serviceTags={serviceTags} />
           <About profile={profile} onOpenCv={() => setCvOpen(true)} />
-          <Skills skills={skills} />
-          <Experience experiences={experiences} />
-          <LatestWorks works={works} onSelectWork={setSelectedWork} />
-          <MobileApps apps={mobileApps} onSelectWork={setSelectedWork} />
+          <Skills skills={skills} headings={profile.sectionHeadings} />
+          <TechnicalArsenal boxes={technicalArsenal} headings={profile.sectionHeadings} />
+          <Experience experiences={experiences} headings={profile.sectionHeadings} />
+          <LatestWorks works={works} headings={profile.sectionHeadings} onSelectWork={setSelectedWork} />
+          <MobileApps apps={mobileApps} headings={profile.sectionHeadings} onSelectWork={setSelectedWork} />
           <FreelanceWork
             carouselItems={freelanceCarousel}
             showcaseItems={freelanceShowcase}
+            headings={profile.sectionHeadings}
             onSelectWork={setSelectedWork}
           />
-          <Clients clients={clients} />
+          <Clients clients={clients} headings={profile.sectionHeadings} />
           <Contact profile={profile} />
         </main>
 

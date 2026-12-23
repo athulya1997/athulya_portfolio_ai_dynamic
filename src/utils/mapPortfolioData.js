@@ -4,6 +4,7 @@ import {
   DEFAULT_HERO_TECH_CHIPS,
   parseTechList,
 } from '../data/techStackCatalog';
+import { parseSectionHeadings } from '../data/sectionHeadings';
 
 const TAG_VARIANTS = ['primary', 'secondary', 'yellow', 'green', 'purple'];
 
@@ -97,6 +98,7 @@ export function mapDbPayloadToPortfolio(json, fallback) {
         p.about_float_icons,
         fb.aboutFloatIcons || DEFAULT_ABOUT_FLOAT_ICONS
       ),
+      sectionHeadings: parseSectionHeadings(p.section_headings),
     },
     serviceTags,
     skills: Array.isArray(json.skills)
@@ -107,6 +109,14 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           icon: s.icon_path || '/assets/images/skills/javascript.png',
         }))
       : fallback.skills,
+    technicalArsenal: Array.isArray(json.technicalArsenal)
+      ? json.technicalArsenal.map((box) => ({
+          id: Number(box.id),
+          title: box.title,
+          icon: box.icon || 'fa-solid fa-layer-group',
+          items: parseTechList(box.items, []),
+        }))
+      : fallback.technicalArsenal,
     experiences: Array.isArray(json.experiences)
       ? json.experiences.map((exp) => ({
           id: Number(exp.id),
@@ -123,6 +133,8 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           title: w.title,
           category: w.category || 'Web Development',
           description: w.description || '',
+          highlights: w.highlights || '',
+          techStack: w.tech_stack || '',
           image: w.image_path,
           projectUrl: w.project_url || '',
           sourceCodeUrl: w.source_code_url || '',
@@ -135,6 +147,8 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           name: app.name,
           platform: app.platform || 'Flutter',
           description: app.description || '',
+          highlights: app.highlights || '',
+          techStack: app.tech_stack || '',
           image: app.image_path,
           sourceCodeUrl: app.source_code_url || '',
           liveUrl: app.live_url || '',
@@ -146,8 +160,13 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           id: Number(f.id),
           title: f.title,
           subtitle: f.subtitle || '',
+          description: f.description || '',
+          highlights: f.highlights || '',
+          techStack: f.tech_stack || '',
           image: f.image_path,
           projectUrl: f.project_url || '',
+          sourceCodeUrl: f.source_code_url || '',
+          adminUrl: f.admin_url || '',
           darkBgWhite: Boolean(Number(f.dark_bg_white)),
         }))
       : fallback.freelanceCarousel,
@@ -156,8 +175,13 @@ export function mapDbPayloadToPortfolio(json, fallback) {
           id: Number(f.id),
           title: f.title,
           subtitle: f.subtitle || '',
+          description: f.description || '',
+          highlights: f.highlights || '',
+          techStack: f.tech_stack || '',
           image: f.image_path,
           projectUrl: f.project_url || '',
+          sourceCodeUrl: f.source_code_url || '',
+          adminUrl: f.admin_url || '',
         }))
       : fallback.freelanceShowcase,
     clients: Array.isArray(json.clients)

@@ -3,9 +3,11 @@ import { motion, useReducedMotion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
 export default function Contact({ profile }) {
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...(profile.sectionHeadings || {}) };
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
@@ -108,10 +110,7 @@ export default function Contact({ profile }) {
                 gradientLastWord
               />
 
-              <p className="contact-lead-sub">
-                Let&apos;s Connect &mdash; Ready to build high-performance websites, custom web
-                applications, and seamless digital experiences.
-              </p>
+              <p className="contact-lead-sub">{h.contactSubtitle}</p>
 
               <div className="contact-primary-actions">
                 <MagneticButton

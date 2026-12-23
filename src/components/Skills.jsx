@@ -3,12 +3,14 @@ import { motion, useReducedMotion } from 'framer-motion';
 import AnimatedCounter from './AnimatedCounter';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
 const RING_RADIUS = 46;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-export default function Skills({ skills }) {
+export default function Skills({ skills, headings = {} }) {
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   return (
     <section className="skills-section" id="skills">
@@ -16,11 +18,11 @@ export default function Skills({ skills }) {
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">TECH ARSENAL</span>
+            <span className="kicker-text">{h.skillsKicker}</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Skills"
+            text={h.skillsTitle}
             as="h2"
             className="section-display-heading center"
             gradientLastWord

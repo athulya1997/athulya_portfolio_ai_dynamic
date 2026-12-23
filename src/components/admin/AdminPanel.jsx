@@ -25,12 +25,15 @@ import {
   getTechMeta,
   parseTechList,
 } from '../../data/techStackCatalog';
+import { DEFAULT_SECTION_HEADINGS, parseSectionHeadings } from '../../data/sectionHeadings';
 
 const TABS = [
   { id: 'appearance', label: 'Theme & Layout', icon: 'fa-solid fa-palette' },
   { id: 'languages', label: 'Languages & Tech', icon: 'fa-solid fa-microchip' },
   { id: 'profile', label: 'Profile & CV', icon: 'fa-solid fa-id-card' },
+  { id: 'headings', label: 'Headings & Text', icon: 'fa-solid fa-heading' },
   { id: 'skills', label: 'Skills', icon: 'fa-solid fa-code' },
+  { id: 'technical_arsenal', label: 'Technical Arsenal', icon: 'fa-solid fa-boxes-stacked' },
   { id: 'experiences', label: 'Experience', icon: 'fa-solid fa-briefcase' },
   { id: 'latest_works', label: 'Latest Works', icon: 'fa-solid fa-layer-group' },
   { id: 'mobile_apps', label: 'Mobile Apps', icon: 'fa-solid fa-mobile-screen-button' },
@@ -42,6 +45,14 @@ const TABS = [
 
 const EMPTY_FORMS = {
   skills: { id: '', name: '', percentage: 85, icon_path: '', sort_order: '', is_active: 1 },
+  technical_arsenal: {
+    id: '',
+    title: '',
+    icon: 'fa-solid fa-layer-group',
+    items: '',
+    sort_order: '',
+    is_active: 1,
+  },
   experiences: {
     id: '',
     kind: 'work',
@@ -57,6 +68,8 @@ const EMPTY_FORMS = {
     title: '',
     category: 'Web Development',
     description: '',
+    highlights: '',
+    tech_stack: '',
     image_path: '',
     project_url: '',
     source_code_url: '',
@@ -69,6 +82,8 @@ const EMPTY_FORMS = {
     name: '',
     platform: 'Flutter',
     description: '',
+    highlights: '',
+    tech_stack: '',
     image_path: '',
     source_code_url: '',
     live_url: '',
@@ -80,10 +95,15 @@ const EMPTY_FORMS = {
     id: '',
     title: '',
     subtitle: '',
+    description: '',
+    highlights: '',
+    tech_stack: '',
     image_path: '',
     layout_type: 'carousel',
     dark_bg_white: 1,
     project_url: '',
+    source_code_url: '',
+    admin_url: '',
     sort_order: '',
     is_active: 1,
   },
@@ -92,6 +112,7 @@ const EMPTY_FORMS = {
 
 const RESOURCE_STATE_KEY = {
   skills: 'skills',
+  technical_arsenal: 'technicalArsenal',
   experiences: 'experiences',
   latest_works: 'works',
   mobile_apps: 'mobileApps',
@@ -105,6 +126,13 @@ function getAdminRowProps(tab, item) {
       img: item.icon_path,
       title: `${item.name} (${item.percentage}%)`,
       meta: `Order: ${item.sort_order}`,
+    };
+  }
+  if (tab === 'technical_arsenal') {
+    const count = parseTechList(item.items, []).length;
+    return {
+      title: item.title,
+      meta: `${count} items · Icon: ${item.icon || 'fa-solid fa-layer-group'} · Order: ${item.sort_order}`,
     };
   }
   if (tab === 'experiences') {
@@ -190,6 +218,7 @@ export default function AdminPanel({
   const [profileFiles, setProfileFiles] = useState({});
   const [dashboard, setDashboard] = useState({
     skills: [],
+    technicalArsenal: [],
     experiences: [],
     works: [],
     mobileApps: [],
@@ -208,6 +237,8 @@ export default function AdminPanel({
   const [customHeroLang, setCustomHeroLang] = useState('');
   const [customAboutIcon, setCustomAboutIcon] = useState('');
   const [newHeroSubRole, setNewHeroSubRole] = useState('');
+  const [newArsenalItem, setNewArsenalItem] = useState('');
+  const [newProjectTech, setNewProjectTech] = useState('');
   const [pwForm, setPwForm] = useState({
     current_password: '',
     new_password: '',
@@ -251,6 +282,7 @@ export default function AdminPanel({
       setProfileForm(data.profile || {});
       setDashboard({
         skills: data.skills || [],
+        technicalArsenal: data.technicalArsenal || [],
         experiences: data.experiences || [],
         works: data.works || [],
         mobileApps: data.mobileApps || [],
@@ -402,6 +434,34 @@ export default function AdminPanel({
         notify('error', 'Validation error: Select at least one About portrait floating icon.');
         return;
       }
+    } else if (activeTab === 'headings') {
+      if (!String(profileForm.hero_title || '').trim()) {
+        notify('error', 'Validation error: Hero Main Heading cannot be empty.');
+        return;
+      }
+      if (!String(profileForm.about_title || '').trim()) {
+        notify('error', 'Validation error: About Section Heading cannot be empty.');
+        return;
+      }
+      if (!String(profileForm.contact_heading || '').trim()) {
+        notify('error', 'Validation error: Contact Heading cannot be empty.');
+        return;
+      }
+      const requiredKeys = [
+        ['skillsTitle', 'Skills Heading'],
+        ['arsenalTitle', 'Technical Arsenal Heading'],
+        ['experienceTitle', 'Experience Heading'],
+        ['worksTitle', 'Latest Works Heading'],
+        ['mobileAppsTitle', 'Mobile Apps Heading'],
+        ['freelanceTitle', 'Freelance Work Heading'],
+        ['clientsTitle', 'Clients Heading'],
+      ];
+      for (const [key, label] of requiredKeys) {
+        if (!String(sectionHeadingsObj[key] || '').trim()) {
+          notify('error', `Validation error: ${label} cannot be empty.`);
+          return;
+        }
+      }
     } else {
       if (!String(profileForm.site_title || '').trim()) {
         notify('error', 'Validation error: Site Title is required.');
@@ -469,6 +529,17 @@ export default function AdminPanel({
       if (!String(crudForm.icon_path || '').trim() && !crudFile) {
         return 'Validation error: Please provide an Icon Path or upload a skill icon.';
       }
+    } else if (activeTab === 'technical_arsenal') {
+      if (!String(crudForm.title || '').trim()) {
+        return 'Validation error: Category Box Title is required (e.g. Frontend, Backend).';
+      }
+      const combinedItems = [
+        ...parseTechList(crudForm.items, []),
+        ...parseTechList(newArsenalItem, []),
+      ];
+      if (combinedItems.length === 0) {
+        return 'Validation error: Please add at least one technology or concept item using the + button.';
+      }
     } else if (activeTab === 'experiences') {
       if (!String(crudForm.period || '').trim()) {
         return 'Validation error: Period is required (e.g. 2026 - PRESENT).';
@@ -491,6 +562,9 @@ export default function AdminPanel({
       }
       if (!isValidHttpUrl(crudForm.source_code_url)) {
         return 'Validation error: Source Code URL must start with http:// or https://.';
+      }
+      if (!isValidHttpUrl(crudForm.admin_url)) {
+        return 'Validation error: Admin Portal URL must start with http:// or https://.';
       }
       if (!isValidHttpUrl(crudForm.admin_url)) {
         return 'Validation error: Admin Portal URL must start with http:// or https://.';
@@ -524,6 +598,9 @@ export default function AdminPanel({
       if (!isValidHttpUrl(crudForm.source_code_url)) {
         return 'Validation error: Source Code URL must start with http:// or https://.';
       }
+      if (!isValidHttpUrl(crudForm.admin_url)) {
+        return 'Validation error: Admin Portal URL must start with http:// or https://.';
+      }
     } else if (activeTab === 'clients') {
       if (!String(crudForm.name || '').trim()) {
         return 'Validation error: Client Name is required.';
@@ -551,10 +628,33 @@ export default function AdminPanel({
 
     setSaving(true);
     try {
+      const formToSave = { ...crudForm };
+      if (activeTab === 'technical_arsenal' && String(newArsenalItem || '').trim()) {
+        const currentItems = parseTechList(formToSave.items, []);
+        const pendingItems = parseTechList(newArsenalItem, []);
+        pendingItems.forEach((p) => {
+          if (!currentItems.some((c) => c.toLowerCase() === p.toLowerCase())) {
+            currentItems.push(p);
+          }
+        });
+        formToSave.items = currentItems.join(', ');
+      }
+      if (
+        ['latest_works', 'mobile_apps', 'freelance_works'].includes(activeTab) &&
+        String(newProjectTech || '').trim()
+      ) {
+        const currentTech = parseTechList(formToSave.tech_stack, []);
+        parseTechList(newProjectTech, []).forEach((p) => {
+          if (!currentTech.some((c) => c.toLowerCase() === p.toLowerCase())) {
+            currentTech.push(p);
+          }
+        });
+        formToSave.tech_stack = currentTech.join(', ');
+      }
       const fd = new FormData();
       fd.append('resource', activeTab);
       fd.append('action', 'save');
-      Object.entries(crudForm).forEach(([k, v]) => {
+      Object.entries(formToSave).forEach(([k, v]) => {
         if (v !== null && v !== undefined) {
           fd.append(k, String(v));
         }
@@ -564,6 +664,8 @@ export default function AdminPanel({
       }
       const res = await postJsonOrForm('/api/admin/crud.php', fd);
       setCrudForm({ ...EMPTY_FORMS[activeTab] });
+      setNewArsenalItem('');
+      setNewProjectTech('');
       setCrudFile(null);
       await loadDashboard();
       if (onDataChanged) onDataChanged();
@@ -639,12 +741,23 @@ export default function AdminPanel({
 
   const handleEditItem = (item) => {
     setCrudFile(null);
+    setNewArsenalItem('');
+    setNewProjectTech('');
     if (activeTab === 'skills') {
       setCrudForm({
         id: item.id,
         name: item.name || '',
         percentage: item.percentage ?? 80,
         icon_path: item.icon_path || '',
+        sort_order: item.sort_order ?? 0,
+        is_active: Number(item.is_active ?? 1),
+      });
+    } else if (activeTab === 'technical_arsenal') {
+      setCrudForm({
+        id: item.id,
+        title: item.title || '',
+        icon: item.icon || 'fa-solid fa-layer-group',
+        items: item.items || '',
         sort_order: item.sort_order ?? 0,
         is_active: Number(item.is_active ?? 1),
       });
@@ -665,6 +778,8 @@ export default function AdminPanel({
         title: item.title || '',
         category: item.category || 'Web Development',
         description: item.description || '',
+        highlights: item.highlights || '',
+        tech_stack: item.tech_stack || '',
         image_path: item.image_path || '',
         project_url: item.project_url || '',
         source_code_url: item.source_code_url || '',
@@ -678,6 +793,8 @@ export default function AdminPanel({
         name: item.name || '',
         platform: item.platform || 'Flutter',
         description: item.description || '',
+        highlights: item.highlights || '',
+        tech_stack: item.tech_stack || '',
         image_path: item.image_path || '',
         source_code_url: item.source_code_url || '',
         live_url: item.live_url || '',
@@ -690,10 +807,15 @@ export default function AdminPanel({
         id: item.id,
         title: item.title || '',
         subtitle: item.subtitle || '',
+        description: item.description || '',
+        highlights: item.highlights || '',
+        tech_stack: item.tech_stack || '',
         image_path: item.image_path || '',
         layout_type: item.layout_type || 'carousel',
         dark_bg_white: Number(item.dark_bg_white ?? 0),
         project_url: item.project_url || '',
+        source_code_url: item.source_code_url || '',
+        admin_url: item.admin_url || '',
         sort_order: item.sort_order ?? 0,
         is_active: Number(item.is_active ?? 1),
       });
@@ -893,6 +1015,76 @@ export default function AdminPanel({
     });
     setNewHeroSubRole('');
     notify('success', `Added "${clean}". Click Save Profile to publish.`);
+  };
+
+  const arsenalItemsList = parseTechList(crudForm.items, []);
+  const projectTechList = parseTechList(crudForm.tech_stack, []);
+
+  const addChipToFormField = (fieldKey, rawInput, clearInput) => {
+    const incoming = parseTechList(rawInput, []);
+    if (incoming.length === 0) {
+      notify('error', 'Validation error: Please enter an item before clicking +.');
+      return;
+    }
+    const currentList = parseTechList(crudForm[fieldKey], []);
+    const next = [...currentList];
+    const added = [];
+    incoming.forEach((entry) => {
+      if (!next.some((existing) => existing.toLowerCase() === entry.toLowerCase())) {
+        next.push(entry);
+        added.push(entry);
+      }
+    });
+    if (added.length === 0) {
+      notify('error', `Validation error: "${incoming[0]}" is already added.`);
+      return;
+    }
+    setCrudForm({ ...crudForm, [fieldKey]: next.join(', ') });
+    clearInput('');
+    notify('success', `Added ${added.join(', ')} (${next.length} total). Click Save to persist.`);
+  };
+
+  const removeChipFromFormField = (fieldKey, itemToRemove) => {
+    const next = parseTechList(crudForm[fieldKey], []).filter(
+      (item) => item.toLowerCase() !== String(itemToRemove || '').toLowerCase()
+    );
+    setCrudForm({ ...crudForm, [fieldKey]: next.join(', ') });
+  };
+
+  const handleAddArsenalItem = () =>
+    addChipToFormField('items', newArsenalItem, setNewArsenalItem);
+
+  const handleRemoveArsenalItem = (itemToRemove) =>
+    removeChipFromFormField('items', itemToRemove);
+
+  const handleAddProjectTech = () =>
+    addChipToFormField('tech_stack', newProjectTech, setNewProjectTech);
+
+  const handleRemoveProjectTech = (itemToRemove) =>
+    removeChipFromFormField('tech_stack', itemToRemove);
+
+  const sectionHeadingsObj = parseSectionHeadings(profileForm.section_headings);
+
+  const updateSectionHeading = (key, val) => {
+    const next = { ...sectionHeadingsObj, [key]: val };
+    setProfileForm({
+      ...profileForm,
+      section_headings: JSON.stringify(next),
+    });
+  };
+
+  const resetHeadingsToDefault = () => {
+    setProfileForm({
+      ...profileForm,
+      hero_title: 'Web Developer',
+      hero_subtitle_roles: 'Full Stack Developer | Mobile App Devs',
+      about_tagline: 'About Us',
+      about_title: 'About Us',
+      contact_tagline: "LET'S TALK!",
+      contact_heading: 'Connect Me',
+      section_headings: JSON.stringify(DEFAULT_SECTION_HEADINGS),
+    });
+    notify('success', 'Default headings restored. Click Save All Headings to publish.');
   };
 
   if (checkingAuth) {
@@ -2036,6 +2228,267 @@ export default function AdminPanel({
             </form>
           )}
 
+          {activeTab === 'headings' && (
+            <form onSubmit={handleSaveProfile} className="admin-card glass-panel admin-form" noValidate>
+              <div className="admin-card-head">
+                <h2>All Section Headings &amp; Subheadings</h2>
+                <div className="admin-appearance-actions">
+                  <button
+                    type="button"
+                    className="btn-glass-ghost btn-sm"
+                    onClick={resetHeadingsToDefault}
+                  >
+                    <i className="fa-solid fa-rotate-left" aria-hidden="true" />
+                    <span>Reset Defaults</span>
+                  </button>
+                  <button type="submit" className="btn-primary-glow btn-sm" disabled={saving}>
+                    <i className="fa-solid fa-floppy-disk" aria-hidden="true" />
+                    <span>{saving ? 'Saving...' : 'Save All Headings'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="admin-form-grid">
+                <label className="admin-field">
+                  <span>Hero Main Heading *</span>
+                  <input
+                    required
+                    value={profileForm.hero_title || ''}
+                    onChange={(e) => setProfileForm({ ...profileForm, hero_title: e.target.value })}
+                    placeholder="Web Developer"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Hero Subtitle Roles (| separated)</span>
+                  <input
+                    value={profileForm.hero_subtitle_roles || ''}
+                    onChange={(e) =>
+                      setProfileForm({ ...profileForm, hero_subtitle_roles: e.target.value })
+                    }
+                    placeholder="Full Stack Developer | Mobile App Devs"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Intro Availability Badge</span>
+                  <input
+                    value={sectionHeadingsObj.introBadge}
+                    onChange={(e) => updateSectionHeading('introBadge', e.target.value)}
+                    placeholder="*HIRE ME!"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Intro Services Subheading</span>
+                  <input
+                    value={sectionHeadingsObj.introServicesKicker}
+                    onChange={(e) => updateSectionHeading('introServicesKicker', e.target.value)}
+                    placeholder="CORE SERVICES"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Intro Contact Subheading</span>
+                  <input
+                    value={sectionHeadingsObj.introContactKicker}
+                    onChange={(e) => updateSectionHeading('introContactKicker', e.target.value)}
+                    placeholder="DIRECT CONTACT"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Intro Featured Card Label</span>
+                  <input
+                    value={sectionHeadingsObj.introFeaturedLabel}
+                    onChange={(e) => updateSectionHeading('introFeaturedLabel', e.target.value)}
+                    placeholder="Featured Build"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>About Subheading / Kicker</span>
+                  <input
+                    value={profileForm.about_tagline || ''}
+                    onChange={(e) => setProfileForm({ ...profileForm, about_tagline: e.target.value })}
+                    placeholder="About Us"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>About Main Heading *</span>
+                  <input
+                    required
+                    value={profileForm.about_title || ''}
+                    onChange={(e) => setProfileForm({ ...profileForm, about_title: e.target.value })}
+                    placeholder="About Us"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Skills Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.skillsKicker}
+                    onChange={(e) => updateSectionHeading('skillsKicker', e.target.value)}
+                    placeholder="TECH ARSENAL"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Skills Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.skillsTitle}
+                    onChange={(e) => updateSectionHeading('skillsTitle', e.target.value)}
+                    placeholder="Skills"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Technical Arsenal Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.arsenalKicker}
+                    onChange={(e) => updateSectionHeading('arsenalKicker', e.target.value)}
+                    placeholder="TOOLS & TECHNOLOGIES"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Technical Arsenal Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.arsenalTitle}
+                    onChange={(e) => updateSectionHeading('arsenalTitle', e.target.value)}
+                    placeholder="Technical Arsenal"
+                  />
+                </label>
+                <label className="admin-field admin-span-2">
+                  <span>Technical Arsenal Subtitle Description</span>
+                  <textarea
+                    rows={2}
+                    value={sectionHeadingsObj.arsenalSubtitle}
+                    onChange={(e) => updateSectionHeading('arsenalSubtitle', e.target.value)}
+                    placeholder="The tools and technologies I use to bring ideas to life."
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Experience Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.experienceKicker}
+                    onChange={(e) => updateSectionHeading('experienceKicker', e.target.value)}
+                    placeholder="CAREER & ACADEMICS"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Experience Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.experienceTitle}
+                    onChange={(e) => updateSectionHeading('experienceTitle', e.target.value)}
+                    placeholder="Experience"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Latest Works Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.worksKicker}
+                    onChange={(e) => updateSectionHeading('worksKicker', e.target.value)}
+                    placeholder="SELECTED PORTFOLIO"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Latest Works Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.worksTitle}
+                    onChange={(e) => updateSectionHeading('worksTitle', e.target.value)}
+                    placeholder="Latest Works"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Mobile Apps Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.mobileAppsKicker}
+                    onChange={(e) => updateSectionHeading('mobileAppsKicker', e.target.value)}
+                    placeholder="Mobile App"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Mobile Apps Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.mobileAppsTitle}
+                    onChange={(e) => updateSectionHeading('mobileAppsTitle', e.target.value)}
+                    placeholder="Mobile App Development"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Freelance Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.freelanceKicker}
+                    onChange={(e) => updateSectionHeading('freelanceKicker', e.target.value)}
+                    placeholder="AGENCY COLLABORATIONS"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Freelance Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.freelanceTitle}
+                    onChange={(e) => updateSectionHeading('freelanceTitle', e.target.value)}
+                    placeholder="Freelance Work"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Clients Subheading / Kicker</span>
+                  <input
+                    value={sectionHeadingsObj.clientsKicker}
+                    onChange={(e) => updateSectionHeading('clientsKicker', e.target.value)}
+                    placeholder="Clients We've Worked With"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Clients Main Heading *</span>
+                  <input
+                    required
+                    value={sectionHeadingsObj.clientsTitle}
+                    onChange={(e) => updateSectionHeading('clientsTitle', e.target.value)}
+                    placeholder="Clients"
+                  />
+                </label>
+
+                <label className="admin-field">
+                  <span>Contact Subheading / Tagline</span>
+                  <input
+                    value={profileForm.contact_tagline || ''}
+                    onChange={(e) =>
+                      setProfileForm({ ...profileForm, contact_tagline: e.target.value })
+                    }
+                    placeholder="LET'S TALK!"
+                  />
+                </label>
+                <label className="admin-field">
+                  <span>Contact Main Heading *</span>
+                  <input
+                    required
+                    value={profileForm.contact_heading || ''}
+                    onChange={(e) =>
+                      setProfileForm({ ...profileForm, contact_heading: e.target.value })
+                    }
+                    placeholder="Connect Me"
+                  />
+                </label>
+                <label className="admin-field admin-span-2">
+                  <span>Contact Lead Subtitle</span>
+                  <textarea
+                    rows={2}
+                    value={sectionHeadingsObj.contactSubtitle}
+                    onChange={(e) => updateSectionHeading('contactSubtitle', e.target.value)}
+                    placeholder="Let's Connect — Ready to build high-performance websites..."
+                  />
+                </label>
+              </div>
+            </form>
+          )}
+
           {EMPTY_FORMS[activeTab] && (
             <>
               <form onSubmit={handleSaveCrud} className="admin-card glass-panel admin-form" noValidate>
@@ -2100,6 +2553,95 @@ export default function AdminPanel({
                           onChange={(e) => setCrudFile(e.target.files?.[0] || null)}
                         />
                       </label>
+                    </>
+                  )}
+
+                  {activeTab === 'technical_arsenal' && (
+                    <>
+                      <label className="admin-field">
+                        <span>Box Title *</span>
+                        <input
+                          required
+                          value={crudForm.title}
+                          onChange={(e) => setCrudForm({ ...crudForm, title: e.target.value })}
+                          placeholder="e.g. Frontend, Backend, Databases..."
+                        />
+                      </label>
+                      <label className="admin-field">
+                        <span>Category Icon Preset</span>
+                        <select
+                          value={crudForm.icon}
+                          onChange={(e) => setCrudForm({ ...crudForm, icon: e.target.value })}
+                        >
+                          <option value="fa-solid fa-layer-group">Frontend (Layers)</option>
+                          <option value="fa-solid fa-server">Backend (Server)</option>
+                          <option value="fa-solid fa-database">Databases (Database)</option>
+                          <option value="fa-solid fa-cloud">Cloud &amp; Deployment (Cloud)</option>
+                          <option value="fa-solid fa-wrench">Tools &amp; Platforms (Wrench)</option>
+                          <option value="fa-solid fa-microchip">Architecture &amp; Concepts (Chip)</option>
+                          <option value="fa-solid fa-code">Code</option>
+                          <option value="fa-solid fa-mobile-screen-button">Mobile Dev</option>
+                          <option value="fa-solid fa-shield-halved">Security</option>
+                        </select>
+                      </label>
+                      <div className="admin-field admin-span-2">
+                        <span>Technologies / Concepts *</span>
+                        <div className="admin-lang-add-row">
+                          <input
+                            type="text"
+                            value={newArsenalItem}
+                            onChange={(e) => setNewArsenalItem(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                handleAddArsenalItem();
+                              }
+                            }}
+                            placeholder="Type technology or concept (e.g. React.js, Node.js, AWS)..."
+                            aria-label="Add technology or concept"
+                          />
+                          <button
+                            type="button"
+                            className="btn-glass-ghost btn-sm"
+                            onClick={handleAddArsenalItem}
+                          >
+                            <i className="fa-solid fa-plus" aria-hidden="true" />
+                            <span>Add</span>
+                          </button>
+                        </div>
+
+                        {arsenalItemsList.length > 0 ? (
+                          <div className="admin-lang-selected-list">
+                            {arsenalItemsList.map((techItem) => {
+                              const meta = getTechMeta(techItem);
+                              return (
+                                <span
+                                  key={`arsenal-chip-${techItem}`}
+                                  className="admin-lang-selected-pill"
+                                >
+                                  <i
+                                    className={meta.icon}
+                                    style={{ color: meta.color }}
+                                    aria-hidden="true"
+                                  />
+                                  <span>{techItem}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveArsenalItem(techItem)}
+                                    aria-label={`Remove ${techItem}`}
+                                  >
+                                    <i className="fa-solid fa-xmark" aria-hidden="true" />
+                                  </button>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <span className="admin-muted">
+                            No items added yet. Type a technology above and click + Add.
+                          </span>
+                        )}
+                      </div>
                     </>
                   )}
 
@@ -2296,17 +2838,6 @@ export default function AdminPanel({
                           }
                         />
                       </label>
-                      <label className="admin-field admin-span-2">
-                        <span>Short Description (optional)</span>
-                        <textarea
-                          rows={2}
-                          placeholder="Brief summary of app features & tech stack..."
-                          value={crudForm.description}
-                          onChange={(e) =>
-                            setCrudForm({ ...crudForm, description: e.target.value })
-                          }
-                        />
-                      </label>
                     </>
                   )}
 
@@ -2404,87 +2935,88 @@ export default function AdminPanel({
                     </>
                   )}
 
-                  {activeTab === 'mobile_apps' && (
+                  {['latest_works', 'mobile_apps', 'freelance_works'].includes(activeTab) && (
                     <>
-                      <label className="admin-field">
-                        <span>App Name *</span>
-                        <input
-                          required
-                          placeholder="e.g. ShopEase Flutter App"
-                          value={crudForm.name}
-                          onChange={(e) => setCrudForm({ ...crudForm, name: e.target.value })}
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>Platform / Stack</span>
-                        <input
-                          placeholder="e.g. Flutter · Android & iOS"
-                          value={crudForm.platform}
-                          onChange={(e) => setCrudForm({ ...crudForm, platform: e.target.value })}
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>App Image Path (or upload below)</span>
-                        <input
-                          value={crudForm.image_path}
-                          onChange={(e) =>
-                            setCrudForm({ ...crudForm, image_path: e.target.value })
-                          }
-                          placeholder="/assets/images/..."
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>Upload App Image</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => setCrudFile(e.target.files?.[0] || null)}
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>Source Code Link (GitHub / Repo)</span>
-                        <input
-                          type="url"
-                          placeholder="https://github.com/username/mobile-app"
-                          value={crudForm.source_code_url}
-                          onChange={(e) =>
-                            setCrudForm({ ...crudForm, source_code_url: e.target.value })
-                          }
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>Live / Demo / APK URL (optional)</span>
-                        <input
-                          type="url"
-                          placeholder="https://play.google.com/..."
-                          value={crudForm.live_url}
-                          onChange={(e) =>
-                            setCrudForm({ ...crudForm, live_url: e.target.value })
-                          }
-                        />
-                      </label>
-                      <label className="admin-field">
-                        <span>Admin Portal URL (if app has admin side)</span>
-                        <input
-                          type="url"
-                          placeholder="https://example.com/admin"
-                          value={crudForm.admin_url}
-                          onChange={(e) =>
-                            setCrudForm({ ...crudForm, admin_url: e.target.value })
-                          }
-                        />
-                      </label>
                       <label className="admin-field admin-span-2">
-                        <span>Short Description (optional)</span>
+                        <span>Overview / Description (optional — shown in popup when added)</span>
                         <textarea
                           rows={2}
-                          placeholder="Brief summary of app features & tech stack..."
+                          placeholder="Developed a responsive platform using React.js, PHP, and MySQL..."
                           value={crudForm.description}
                           onChange={(e) =>
                             setCrudForm({ ...crudForm, description: e.target.value })
                           }
                         />
                       </label>
+
+                      <label className="admin-field admin-span-2">
+                        <span>Key Highlights / Bullet Points (optional — one per line)</span>
+                        <textarea
+                          rows={3}
+                          placeholder={
+                            'Integrated authentication and role-based access.\nBuilt responsive dashboards and dynamic listings.\nImplemented fast search and clean UI controls.'
+                          }
+                          value={crudForm.highlights}
+                          onChange={(e) =>
+                            setCrudForm({ ...crudForm, highlights: e.target.value })
+                          }
+                        />
+                      </label>
+
+                      <div className="admin-field admin-span-2">
+                        <span>Tech Stack Tags (optional — + Add / &times; remove)</span>
+                        <div className="admin-lang-add-row">
+                          <input
+                            type="text"
+                            value={newProjectTech}
+                            onChange={(e) => setNewProjectTech(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                handleAddProjectTech();
+                              }
+                            }}
+                            placeholder="Type tech stack (e.g. React.js, Laravel, MySQL, Tailwind CSS)..."
+                            aria-label="Add project tech stack"
+                          />
+                          <button
+                            type="button"
+                            className="btn-glass-ghost btn-sm"
+                            onClick={handleAddProjectTech}
+                          >
+                            <i className="fa-solid fa-plus" aria-hidden="true" />
+                            <span>Add</span>
+                          </button>
+                        </div>
+
+                        {projectTechList.length > 0 && (
+                          <div className="admin-lang-selected-list">
+                            {projectTechList.map((techItem) => {
+                              const meta = getTechMeta(techItem);
+                              return (
+                                <span
+                                  key={`proj-tech-${techItem}`}
+                                  className="admin-lang-selected-pill"
+                                >
+                                  <i
+                                    className={meta.icon}
+                                    style={{ color: meta.color }}
+                                    aria-hidden="true"
+                                  />
+                                  <span>{techItem}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveProjectTech(techItem)}
+                                    aria-label={`Remove ${techItem}`}
+                                  >
+                                    <i className="fa-solid fa-xmark" aria-hidden="true" />
+                                  </button>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
                     </>
                   )}
 

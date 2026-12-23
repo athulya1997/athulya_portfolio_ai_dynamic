@@ -3,11 +3,13 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { gsap, usePrefersReducedMotion } from '../hooks/useScrollEffects';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
-export default function Experience({ experiences }) {
+export default function Experience({ experiences, headings = {} }) {
   const sectionRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const framerReduced = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return undefined;
@@ -38,11 +40,11 @@ export default function Experience({ experiences }) {
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">CAREER &amp; ACADEMICS</span>
+            <span className="kicker-text">{h.experienceKicker}</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Experience"
+            text={h.experienceTitle}
             as="h2"
             className="section-display-heading center"
             gradientLastWord

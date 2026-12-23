@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
 function normalizeExternalUrl(raw) {
   const val = String(raw || '').trim();
@@ -11,8 +12,9 @@ function normalizeExternalUrl(raw) {
   return '';
 }
 
-export default function MobileApps({ apps = [], onSelectWork }) {
+export default function MobileApps({ apps = [], headings = {}, onSelectWork }) {
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   return (
     <section className="mobile-apps-section" id="mobile-apps">
@@ -20,11 +22,11 @@ export default function MobileApps({ apps = [], onSelectWork }) {
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">MOBILE ENGINEERING</span>
+            <span className="kicker-text">{h.mobileAppsKicker}</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Mobile App Development"
+            text={h.mobileAppsTitle}
             as="h2"
             className="section-display-heading center"
             gradientLastWord
@@ -71,6 +73,9 @@ export default function MobileApps({ apps = [], onSelectWork }) {
                           url: liveUrl,
                           sourceCodeUrl: app.sourceCodeUrl,
                           adminUrl: app.adminUrl,
+                          description: app.description,
+                          highlights: app.highlights,
+                          techStack: app.techStack,
                         })
                       }
                       onKeyDown={(e) => {
@@ -82,6 +87,9 @@ export default function MobileApps({ apps = [], onSelectWork }) {
                             url: liveUrl,
                             sourceCodeUrl: app.sourceCodeUrl,
                             adminUrl: app.adminUrl,
+                            description: app.description,
+                            highlights: app.highlights,
+                            techStack: app.techStack,
                           });
                         }
                       }}
@@ -148,6 +156,9 @@ export default function MobileApps({ apps = [], onSelectWork }) {
                               url: liveUrl,
                               sourceCodeUrl: app.sourceCodeUrl,
                               adminUrl: app.adminUrl,
+                              description: app.description,
+                              highlights: app.highlights,
+                              techStack: app.techStack,
                             })
                           }
                         >

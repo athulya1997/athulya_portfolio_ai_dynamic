@@ -1912,6 +1912,115 @@ main,
 }
 
 /* ============================================================
+   Section 6B: Technical Arsenal (Dynamic 6-Box Grid)
+   ============================================================ */
+.arsenal-section {
+  padding: 28px 0 88px;
+}
+
+.arsenal-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.arsenal-subtitle {
+  margin: 0;
+  max-width: 420px;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.arsenal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.arsenal-card {
+  height: 100%;
+  padding: 26px 24px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.arsenal-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 22px 48px rgba(var(--accent-blue-rgb), 0.2);
+}
+
+.arsenal-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arsenal-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--accent-cyan-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-cyan-rgb), 0.32);
+  color: var(--accent-cyan);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.arsenal-card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.arsenal-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.arsenal-pill {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(var(--bg-primary-rgb), 0.52);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.arsenal-pill:hover {
+  border-color: rgba(var(--accent-cyan-rgb), 0.45);
+  background: rgba(var(--accent-blue-rgb), 0.12);
+  transform: translateY(-2px);
+}
+
+.arsenal-pill i {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
    Section 7: Experience & Education Timeline
    ============================================================ */
 .experience-section {
@@ -3099,6 +3208,157 @@ main,
   background: var(--color-white);
 }
 
+.modal-card--detailed {
+  max-width: 860px;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.modal-card--detailed .modal-close-btn {
+  z-index: 4;
+  background: rgba(var(--bg-primary-rgb), 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-hero-media {
+  position: relative;
+  width: 100%;
+  background: var(--color-lightbox-bg);
+  overflow: hidden;
+}
+
+.lightbox-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 76px;
+  background: linear-gradient(180deg, transparent 0%, var(--bg-secondary) 100%);
+  pointer-events: none;
+}
+
+.lightbox-img--hero {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 0;
+  margin-bottom: 0;
+  display: block;
+}
+
+.lightbox-detail-body {
+  padding: 20px 30px 30px;
+}
+
+.lightbox-detail-title {
+  margin: 0 0 18px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.lightbox-detail-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lightbox-detail-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.lightbox-overview-heading {
+  margin: 0 0 12px;
+  padding-left: 11px;
+  border-left: 3px solid var(--accent-cyan);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lightbox-overview-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.lightbox-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lightbox-highlights li::marker {
+  color: var(--accent-cyan);
+}
+
+.lightbox-tech-card {
+  padding: 18px 18px 20px;
+  border-radius: 18px;
+  background: rgba(var(--bg-primary-rgb), 0.56);
+  border: 1px solid var(--border-glass);
+}
+
+.lightbox-tech-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.lightbox-tech-kicker span:first-child {
+  color: var(--accent-cyan);
+}
+
+.lightbox-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lightbox-tech-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: rgba(var(--bg-secondary-rgb), 0.85);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lightbox-actions--detail {
+  margin-top: 22px;
+}
+
+.lightbox-actions--detail .lightbox-badge {
+  padding: 9px 18px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 720px) {
+  .lightbox-detail-body {
+    padding: 16px 18px 22px;
+  }
+
+  .lightbox-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .lightbox-footer {
   display: flex;
   align-items: center;
@@ -3346,8 +3606,18 @@ main,
   }
 
   .freelance-showcase-grid,
-  .mobile-apps-grid {
+  .mobile-apps-grid,
+  .arsenal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arsenal-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .arsenal-subtitle {
+    text-align: left;
   }
 
   .contact-glass-shell {
@@ -3462,6 +3732,7 @@ main,
   .hero-stats-grid,
   .about-stats-bento,
   .skills-bento-grid,
+  .arsenal-grid,
   .freelance-showcase-grid,
   .mobile-apps-grid,
   .quick-form-row {

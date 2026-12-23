@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
 const FEATURED_COUNT = 6;
 
@@ -22,9 +23,10 @@ function getBentoSpanClass(idx) {
   return 'bento-span-standard';
 }
 
-export default function LatestWorks({ works, onSelectWork }) {
+export default function LatestWorks({ works, headings = {}, onSelectWork }) {
   const [showAll, setShowAll] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   const visibleWorks = showAll ? works : works.slice(0, FEATURED_COUNT);
   const hasMore = works.length > FEATURED_COUNT;
@@ -36,10 +38,10 @@ export default function LatestWorks({ works, onSelectWork }) {
           <div>
             <div className="section-kicker-row">
               <span className="kicker-line" aria-hidden="true" />
-              <span className="kicker-text">SELECTED PORTFOLIO</span>
+              <span className="kicker-text">{h.worksKicker}</span>
             </div>
             <SplitText
-              text="Latest Works"
+              text={h.worksTitle}
               as="h2"
               className="section-display-heading"
               gradientLastWord
@@ -95,6 +97,9 @@ export default function LatestWorks({ works, onSelectWork }) {
                       url: previewUrl,
                       sourceCodeUrl,
                       adminUrl,
+                      description: work.description,
+                      highlights: work.highlights,
+                      techStack: work.techStack,
                     })
                   }
                   onKeyDown={(e) => {
@@ -106,6 +111,9 @@ export default function LatestWorks({ works, onSelectWork }) {
                         url: previewUrl,
                         sourceCodeUrl,
                         adminUrl,
+                        description: work.description,
+                        highlights: work.highlights,
+                        techStack: work.techStack,
                       });
                     }
                   }}

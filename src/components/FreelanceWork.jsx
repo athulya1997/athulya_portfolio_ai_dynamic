@@ -2,10 +2,12 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import SplitText from './SplitText';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
-export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWork }) {
+export default function FreelanceWork({ carouselItems, showcaseItems, headings = {}, onSelectWork }) {
   const prefersReducedMotion = useReducedMotion();
   const marqueeTrack = [...carouselItems, ...carouselItems, ...carouselItems, ...carouselItems];
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   return (
     <section className="freelance-section" id="freelance">
@@ -13,11 +15,11 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">AGENCY COLLABORATIONS</span>
+            <span className="kicker-text">{h.freelanceKicker}</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Freelance Work"
+            text={h.freelanceTitle}
             as="h2"
             className="section-display-heading center"
             gradientLastWord
@@ -36,14 +38,18 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
               key={`${item.id}-${idx}`}
               type="button"
               data-cursor="view"
-              className={`marquee-logo-card${
-                item.darkBgWhite ? ' freelance-slide--dark-white' : ''
-              }`}
+              className={`marquee-logo-card${item.darkBgWhite ? ' freelance-slide--dark-white' : ''
+                }`}
               onClick={() =>
                 onSelectWork({
                   img: item.image,
                   title: item.title,
                   url: item.projectUrl,
+                  sourceCodeUrl: item.sourceCodeUrl,
+                  adminUrl: item.adminUrl,
+                  description: item.description,
+                  highlights: item.highlights,
+                  techStack: item.techStack,
                   darkBgWhite: Boolean(item.darkBgWhite),
                 })
               }
@@ -83,6 +89,11 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
                     img: sc.image,
                     title: sc.title,
                     url: sc.projectUrl,
+                    sourceCodeUrl: sc.sourceCodeUrl,
+                    adminUrl: sc.adminUrl,
+                    description: sc.description,
+                    highlights: sc.highlights,
+                    techStack: sc.techStack,
                   })
                 }
                 onKeyDown={(e) => {
@@ -92,6 +103,11 @@ export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWo
                       img: sc.image,
                       title: sc.title,
                       url: sc.projectUrl,
+                      sourceCodeUrl: sc.sourceCodeUrl,
+                      adminUrl: sc.adminUrl,
+                      description: sc.description,
+                      highlights: sc.highlights,
+                      techStack: sc.techStack,
                     });
                   }
                 }}

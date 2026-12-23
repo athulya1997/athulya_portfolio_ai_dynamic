@@ -8,6 +8,8 @@ try {
     ensureProfileTechColumns($pdo);
     ensureMobileAppsTable($pdo);
     ensureLatestWorksSourceColumn($pdo);
+    ensureTechnicalArsenalTable($pdo);
+    ensureProjectDetailsColumns($pdo);
 
     $profile = $pdo->query('SELECT * FROM site_profile WHERE id = 1')->fetch() ?: null;
     if ($profile) {
@@ -23,6 +25,8 @@ try {
         $skill['icon_path'] = normalizeAssetUrl((string) ($skill['icon_path'] ?? ''));
     }
     unset($skill);
+
+    $technicalArsenal = $pdo->query('SELECT * FROM technical_arsenal WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
 
     $experiences = $pdo->query('SELECT * FROM experiences WHERE is_active = 1 ORDER BY sort_order ASC, id ASC')->fetchAll();
 
@@ -62,6 +66,7 @@ try {
         'ok' => true,
         'profile' => $profile,
         'skills' => $skills,
+        'technicalArsenal' => $technicalArsenal,
         'experiences' => $experiences,
         'works' => $works,
         'mobileApps' => $mobileApps,

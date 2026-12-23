@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import SplitText from './SplitText';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
-export default function Clients({ clients }) {
+export default function Clients({ clients, headings = {} }) {
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...headings };
 
   return (
     <section className="clients-section" id="clients">
@@ -11,11 +13,11 @@ export default function Clients({ clients }) {
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">Clients We've Worked With</span>
+            <span className="kicker-text">{h.clientsKicker}</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Clients"
+            text={h.clientsTitle}
             as="h2"
             className="section-display-heading center"
             gradientLastWord

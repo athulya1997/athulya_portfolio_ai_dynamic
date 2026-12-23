@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import TiltCard from './TiltCard';
+import { DEFAULT_SECTION_HEADINGS } from '../data/sectionHeadings';
 
 export default function IntroStrip({ profile, serviceTags }) {
   const prefersReducedMotion = useReducedMotion();
+  const h = { ...DEFAULT_SECTION_HEADINGS, ...(profile.sectionHeadings || {}) };
 
   return (
     <section className="intro-strip-section" id="intro-strip">
@@ -20,9 +22,9 @@ export default function IntroStrip({ profile, serviceTags }) {
             <div className="intro-availability-row">
               <span className="availability-badge">
                 <span className="pulse-dot" aria-hidden="true" />
-                <span>*HIRE ME!</span>
+                <span>{h.introBadge}</span>
               </span>
-              <span className="intro-micro-label">CORE SERVICES</span>
+              <span className="intro-micro-label">{h.introServicesKicker}</span>
             </div>
 
             <div className="intro-service-pills">
@@ -41,7 +43,7 @@ export default function IntroStrip({ profile, serviceTags }) {
 
           {/* Bento Card 2: Personal Contact Information */}
           <TiltCard className="intro-bento-card intro-contact-card" maxTilt={4}>
-            <span className="intro-micro-label">DIRECT CONTACT</span>
+            <span className="intro-micro-label">{h.introContactKicker}</span>
             <ul className="intro-contact-list">
               <li>
                 <i className="fa-solid fa-user-astronaut" aria-hidden="true" />
@@ -64,7 +66,7 @@ export default function IntroStrip({ profile, serviceTags }) {
               <img src={profile.bannerFlowerImage} alt="Featured Project" />
             </div>
             <a href="#projects" className="intro-visual-caption">
-              <span>Featured Build</span>
+              <span>{h.introFeaturedLabel}</span>
               <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
             </a>
           </TiltCard>

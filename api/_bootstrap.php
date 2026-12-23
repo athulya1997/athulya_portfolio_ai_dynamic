@@ -246,6 +246,10 @@ function ensureProfileTechColumns(PDO $pdo): void
             $pdo->exec("ALTER TABLE site_profile ADD COLUMN hero_subtitle_roles TEXT NULL");
             $pdo->exec("UPDATE site_profile SET hero_subtitle_roles = 'Full Stack Developer | Mobile App Devs' WHERE id = 1 AND (hero_subtitle_roles IS NULL OR hero_subtitle_roles = '')");
         }
+        $col5 = $pdo->query("SHOW COLUMNS FROM site_profile LIKE 'section_headings'")->fetch();
+        if (!$col5) {
+            $pdo->exec("ALTER TABLE site_profile ADD COLUMN section_headings TEXT NULL");
+        }
     } catch (Throwable $e) {
         // ignore if schema check is restricted
     }
@@ -345,4 +349,103 @@ function ensureLatestWorksSourceColumn(PDO $pdo): void
     } catch (Throwable $e) {
         // ignore if schema alteration is restricted
     }
+}
+
+function ensureTechnicalArsenalTable(PDO $pdo): void
+{
+    $tableExists = false;
+    try {
+        $tableExists = (bool) $pdo->query("SHOW TABLES LIKE 'technical_arsenal'")->fetchColumn();
+    } catch (Throwable $e) {
+        $tableExists = false;
+    }
+
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS technical_arsenal (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(120) NOT NULL,
+            icon VARCHAR(80) NOT NULL DEFAULT 'fa-solid fa-layer-group',
+            items TEXT NOT NULL,
+            sort_order INT NOT NULL DEFAULT 0,
+            is_active TINYINT(1) NOT NULL DEFAULT 1,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+    );
+
+    if (!$tableExists) {
+        try {
+            $seedStmt = $pdo->prepare(
+                'INSERT INTO technical_arsenal (title, icon, items, sort_order, is_active) VALUES (?, ?, ?, ?, 1)'
+            );
+            $defaults = [
+                [
+                    'Frontend',
+                    'fa-solid fa-layer-group',
+                    'HTML5, CSS3, React.js, Redux, Tailwind CSS, Bootstrap, Responsive Design, JavaScript, TypeScript',
+                    1,
+                ],
+                [
+                    'Backend',
+                    'fa-solid fa-server',
+                    'Node.js, Express.js, RESTful APIs, JWT Authentication, OAuth 2.0, Razorpay, Stripe',
+                    2,
+                ],
+                [
+                    'Databases',
+                    'fa-solid fa-database',
+                    'MongoDB, PostgreSQL, Firebase, Firestore',
+                    3,
+                ],
+                [
+                    'Cloud & Deployment',
+                    'fa-solid fa-cloud',
+                    'Vercel, AWS',
+                    4,
+                ],
+                [
+                    'Tools & Platforms',
+                    'fa-solid fa-wrench',
+                    'Git, GitHub, Postman, Figma, npm, Cloudinary',
+                    5,
+                ],
+                [
+                    'Architecture & Concepts',
+                    'fa-solid fa-microchip',
+                    'MVC Architecture, Repository Pattern, Clean Architecture, OOP, Authentication, Authorization, CRUD Operations, API Integration, LeetCode (100+)',
+                    6,
+                ],
+            ];
+            foreach ($defaults as $row) {
+                $seedStmt->execute($row);
+            }
+        } catch (Throwable $e) {
+            // ignore if initial seed fails
+        }
+    }
+}
+
+function ensureProjectDetailsColumns(PDO $pdo): void
+{
+    $addCol = static function (string $table, string $column, string $definition) use ($pdo): void {
+        try {
+            $exists = $pdo->query("SHOW COLUMNS FROM `{$table}` LIKE '{$column}'")->fetch();
+            if (!$exists) {
+                $pdo->exec("ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
+            }
+        } catch (Throwable $e) {
+            // ignore if schema alteration is restricted
+        }
+    };
+
+    $addCol('latest_works', 'highlights', 'TEXT NULL AFTER description');
+    $addCol('latest_works', 'tech_stack', 'TEXT NULL AFTER highlights');
+
+    $addCol('mobile_apps', 'highlights', 'TEXT NULL AFTER description');
+    $addCol('mobile_apps', 'tech_stack', 'TEXT NULL AFTER highlights');
+
+    $addCol('freelance_works', 'description', 'TEXT NULL AFTER subtitle');
+    $addCol('freelance_works', 'highlights', 'TEXT NULL AFTER description');
+    $addCol('freelance_works', 'tech_stack', 'TEXT NULL AFTER highlights');
+    $addCol('freelance_works', 'source_code_url', "VARCHAR(500) NOT NULL DEFAULT '' AFTER project_url");
+    $addCol('freelance_works', 'admin_url', "VARCHAR(500) NOT NULL DEFAULT '' AFTER source_code_url");
 }
